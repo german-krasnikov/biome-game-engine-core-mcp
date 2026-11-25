@@ -30,3 +30,8 @@ class IEditorBridge(ABC):
     @abstractmethod
     def status(self) -> str:
         """Human-readable connection status string."""
+
+    @property
+    @abstractmethod
+    def transport_status(self) -> str:
+        """Low-level transport state (e.g. 'connected', 'disconnected', 'error')."""

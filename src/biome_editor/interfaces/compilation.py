@@ -14,3 +14,7 @@ class ICompileSystem(ABC):
     @property
     @abstractmethod
     def is_compiling(self) -> bool: ...
+
+    @abstractmethod
+    async def sync(self, timeout: float = 60.0) -> None:
+        """Trigger recompilation and wait. Raises TimeoutError."""

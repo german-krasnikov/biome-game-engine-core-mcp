@@ -1,18 +1,23 @@
 from __future__ import annotations
 
-from .errors import EditorUnavailableError
+from importlib.metadata import PackageNotFoundError, version
+
+from .errors import CommandTimeoutError, EditorUnavailableError, ProtocolError
 from .interfaces import (
-    IEditorBridge,
-    ISceneGraph,
-    IPropertySystem,
     IAssetManager,
-    IConsoleLog,
-    IViewportCapture,
     ICompileSystem,
+    IConsoleLog,
+    IEditorBridge,
     IPlayMode,
+    IPropertySystem,
+    ISceneGraph,
+    IViewportCapture,
 )
 
-__version__ = "0.1.0"
+try:
+    __version__ = version("biome-editor-core")
+except PackageNotFoundError:
+    __version__ = "0.0.0"
 
 __all__ = [
     "__version__",
@@ -25,4 +30,6 @@ __all__ = [
     "ICompileSystem",
     "IPlayMode",
     "EditorUnavailableError",
+    "CommandTimeoutError",
+    "ProtocolError",
 ]
