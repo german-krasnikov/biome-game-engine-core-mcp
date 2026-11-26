@@ -13,6 +13,7 @@ from .interfaces import (
     ISceneGraph,
     IViewportCapture,
 )
+from .tool_schema import ArgSchema, ToolEffect, ToolSchema
 
 try:
     __version__ = version("biome-editor-core")
@@ -32,4 +33,7 @@ __all__ = [
     "EditorUnavailableError",
     "CommandTimeoutError",
     "ProtocolError",
+    "ToolSchema",
+    "ArgSchema",
+    "ToolEffect",
 ]
