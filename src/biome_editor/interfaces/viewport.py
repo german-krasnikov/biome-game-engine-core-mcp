@@ -10,4 +10,8 @@ class IViewportCapture(ABC):
 
     @abstractmethod
     async def screenshot(self, camera: str = "scene") -> bytes:
-        """Return raw PNG bytes."""
+        """Return raw PNG bytes from the editor viewport."""
+
+    @abstractmethod
+    async def screenshot_game(self, camera: str | None = None) -> bytes:
+        """Return raw PNG bytes from the game/play viewport."""

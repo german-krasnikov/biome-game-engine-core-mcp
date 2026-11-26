@@ -17,3 +17,7 @@ class IPlayMode(ABC):
     @property
     @abstractmethod
     def is_playing(self) -> bool: ...
+
+    @abstractmethod
+    async def get_state(self) -> str:
+        """Return 'stopped', 'playing', or 'paused'."""
