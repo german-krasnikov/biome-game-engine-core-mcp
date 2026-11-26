@@ -116,9 +116,8 @@ def test_get_sub_state_variants():
     assert StatusModel.get_sub(State.Down) == "server stopped"
 
 
-def test_get_sub_compiling_with_elapsed():
+def test_get_sub_compiling():
     from biome_editor.status_model import State, SubState, StatusModel
-    assert StatusModel.get_sub(State.Listen, SubState.Compiling, 3.5) == "compiling — 3.5s"
     assert StatusModel.get_sub(State.Listen, SubState.Compiling) == "compiling — clients wait"
 
 

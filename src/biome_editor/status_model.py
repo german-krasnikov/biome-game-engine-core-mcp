@@ -14,7 +14,7 @@ class State(Enum):
 
 
 class SubState(Enum):
-    OK = "OK"               # no issue (C#: SubState.None)
+    OK = "OK"
     Compiling = "Compiling"
     PortMismatch = "PortMismatch"
     BindFailed = "BindFailed"
@@ -115,12 +115,10 @@ class StatusModel:
     def get_sub(
         state: State,
         sub: SubState = SubState.OK,
-        compile_elapsed: float = 0.0,
     ) -> str:
         if sub == SubState.BindFailed:    return "bind failed — port in use"
         if sub == SubState.CompileFailed: return "compile failed"
-        if sub == SubState.Compiling:
-            return f"compiling — {compile_elapsed:.1f}s" if compile_elapsed > 0 else "compiling — clients wait"
+        if sub == SubState.Compiling:     return "compiling — clients wait"
         if sub == SubState.PortMismatch:  return "port fallback — check config"
         return {
             State.Up:         "client connected",
