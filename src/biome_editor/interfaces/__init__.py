@@ -14,6 +14,8 @@ from .filesystem import IFilesystem
 from .project_settings import IProjectSettings
 from .editor_ops import IEditorOps
 from .transform import ITransformSystem
+from .settings import IEditorSettings, SecurityLevel, ToolPreset
+from .plugin_host import IPlugin, IPluginConfig, IPluginHost, PluginMeta
 
 __all__ = [
     "IEditorBridge",
@@ -30,4 +32,11 @@ __all__ = [
     "IProjectSettings",
     "IEditorOps",
     "ITransformSystem",
+    "IEditorSettings",
+    "SecurityLevel",
+    "ToolPreset",
+    "IPlugin",
+    "IPluginConfig",
+    "IPluginHost",
+    "PluginMeta",
 ]
