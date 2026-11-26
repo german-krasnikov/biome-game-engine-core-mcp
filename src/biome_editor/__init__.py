@@ -27,6 +27,10 @@ from .interfaces import (
     ToolPreset,
 )
 from .status_model import State, StatusColor, StatusModel, StatusPalette, SubState
+from .port_resolver import (
+    resolve_port, is_valid_port, is_same_port_attempt,
+    backoff_delay_ms, find_free_port,
+)
 from .tool_schema import ArgSchema, ToolEffect, ToolSchema
 
 try:
@@ -65,6 +69,11 @@ __all__ = [
     "EditorUnavailableError",
     "CommandTimeoutError",
     "ProtocolError",
+    "resolve_port",
+    "is_valid_port",
+    "is_same_port_attempt",
+    "backoff_delay_ms",
+    "find_free_port",
     "ToolSchema",
     "ArgSchema",
     "ToolEffect",
