@@ -32,6 +32,10 @@ from .port_resolver import (
     backoff_delay_ms, find_free_port,
 )
 from .tool_schema import ArgSchema, ToolEffect, ToolSchema
+from .sync_protocol import (
+    SyncState, SyncStatus, parse_sync_ack,
+    should_wait_for_reconnect, is_terminal,
+)
 
 try:
     __version__ = version("biome-editor-core")
@@ -77,4 +81,9 @@ __all__ = [
     "ToolSchema",
     "ArgSchema",
     "ToolEffect",
+    "SyncState",
+    "SyncStatus",
+    "parse_sync_ack",
+    "should_wait_for_reconnect",
+    "is_terminal",
 ]
