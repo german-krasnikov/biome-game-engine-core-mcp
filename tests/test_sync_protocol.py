@@ -139,6 +139,27 @@ def test_is_not_terminal_reloading():
     assert is_terminal(SyncState.RELOADING) is False
 
 
+# --- Edge cases (reviewer findings) ---
+
+def test_parse_sync_ack_reload_building_maps_to_reloading():
+    from biome_editor.sync_protocol import parse_sync_ack, SyncState
+    status = parse_sync_ack("build: ok\nreload: building")
+    assert status.state == SyncState.RELOADING
+
+
+def test_parse_sync_ack_non_numeric_epoch():
+    from biome_editor.sync_protocol import parse_sync_ack
+    status = parse_sync_ack("build: ok\nepoch: abc")
+    assert status.epoch == 0
+
+
+def test_parse_sync_ack_build_failed_kv_format():
+    from biome_editor.sync_protocol import parse_sync_ack, SyncState
+    status = parse_sync_ack("build: failed (exit 1): CS0117")
+    assert status.state == SyncState.FAILED
+    assert "failed" in status.error
+
+
 # --- __init__ exports ---
 
 def test_exported_from_package():
