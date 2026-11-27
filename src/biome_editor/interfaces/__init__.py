@@ -16,6 +16,10 @@ from .editor_ops import IEditorOps
 from .transform import ITransformSystem
 from .settings import IEditorSettings, SecurityLevel, ToolPreset
 from .plugin_host import IPlugin, IPluginConfig, IPluginHost, PluginMeta
+from .materials import IMaterialSystem, MaterialPropertyType, MaterialPropertyInfo
+from .animation import IAnimationSystem
+from .vfx import IVFXSystem
+from .timeline import ITimelineSystem
 
 __all__ = [
     "IEditorBridge",
@@ -39,4 +43,10 @@ __all__ = [
     "IPluginConfig",
     "IPluginHost",
     "PluginMeta",
+    "IMaterialSystem",
+    "MaterialPropertyType",
+    "MaterialPropertyInfo",
+    "IAnimationSystem",
+    "IVFXSystem",
+    "ITimelineSystem",
 ]

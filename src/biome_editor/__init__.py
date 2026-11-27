@@ -25,6 +25,12 @@ from .interfaces import (
     PluginMeta,
     SecurityLevel,
     ToolPreset,
+    IMaterialSystem,
+    MaterialPropertyType,
+    MaterialPropertyInfo,
+    IAnimationSystem,
+    IVFXSystem,
+    ITimelineSystem,
 )
 from .status_model import State, StatusColor, StatusModel, StatusPalette, SubState
 from .port_resolver import (
@@ -86,4 +92,10 @@ __all__ = [
     "parse_sync_ack",
     "should_wait_for_reconnect",
     "is_terminal",
+    "IMaterialSystem",
+    "MaterialPropertyType",
+    "MaterialPropertyInfo",
+    "IAnimationSystem",
+    "IVFXSystem",
+    "ITimelineSystem",
 ]
