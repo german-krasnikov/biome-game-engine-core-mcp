@@ -1,3 +1,4 @@
+"""VFX/particle system contract — experimental (C0: 0 consumers, KPI: multi-engine roadmap)."""
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
