@@ -2,6 +2,9 @@
 
 Mirrors Unity PortResolver.cs logic. Engine-specific TCP binding
 wraps these pure functions.
+
+P13-NOTE: KPI justification — shared port resolution for all engine bridges.
+Consumer: Unity (via constants.py env-override pattern). Godot and UE should adopt.
 """
 from __future__ import annotations
 

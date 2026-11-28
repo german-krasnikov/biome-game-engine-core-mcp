@@ -1,4 +1,8 @@
-"""ToolSchema: typed representation of a parsed .biome tool definition."""
+"""ToolSchema: typed representation of a parsed .biome tool definition.
+
+P13-NOTE: KPI justification — typed DSL tool definitions for all engine codegen.
+Consumer: Godot (generate_catalog.py), UE (generate_catalog.py). Unity uses biome-dsl toolchain.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

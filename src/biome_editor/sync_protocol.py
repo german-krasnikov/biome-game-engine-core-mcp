@@ -1,6 +1,9 @@
 """Pure sync protocol types for Biome editor integrations.
 
 No I/O, no async, no engine dependencies.
+
+P13-NOTE: KPI justification — shared sync/compile protocol parsing for all engines.
+Consumer: Unity (sync_unity), Godot (build_csharp), UE (sync_ue). Wire via ICompileSystem.
 """
 from __future__ import annotations
 

@@ -1,3 +1,5 @@
+# P13-NOTE: KPI justification — shared status model for plugin UI/status bar.
+# Consumer: Godot (via DSL-generated settings.biome → StatusModel). Unity pending.
 from __future__ import annotations
 
 from dataclasses import dataclass
