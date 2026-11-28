@@ -20,6 +20,9 @@ from .materials import IMaterialSystem, MaterialPropertyType, MaterialPropertyIn
 from .animation import IAnimationSystem
 from .vfx import IVFXSystem
 from .timeline import ITimelineSystem
+from .batch import IBatchSystem
+from .verify import IVerifySystem
+from .testing import ITestingSystem
 
 __all__ = [
     "IEditorBridge",
@@ -49,4 +52,7 @@ __all__ = [
     "IAnimationSystem",
     "IVFXSystem",
     "ITimelineSystem",
+    "IBatchSystem",
+    "IVerifySystem",
+    "ITestingSystem",
 ]
