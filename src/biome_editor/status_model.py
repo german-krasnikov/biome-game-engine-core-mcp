@@ -72,10 +72,14 @@ class StatusModel:
         bind_failed: bool,
         compile_failed: bool,
     ) -> SubState:
-        if bind_failed:    return SubState.BindFailed
-        if compile_failed: return SubState.CompileFailed
-        if is_compiling:   return SubState.Compiling
-        if port_mismatch:  return SubState.PortMismatch
+        if bind_failed:
+            return SubState.BindFailed
+        if compile_failed:
+            return SubState.CompileFailed
+        if is_compiling:
+            return SubState.Compiling
+        if port_mismatch:
+            return SubState.PortMismatch
         return SubState.OK
 
     @staticmethod
@@ -84,9 +88,12 @@ class StatusModel:
         is_connected: bool,
         is_chat_running: bool = False,
     ) -> State:
-        if not is_running:  return State.Down
-        if is_connected:    return State.Up
-        if is_chat_running: return State.ChatActive
+        if not is_running:
+            return State.Down
+        if is_connected:
+            return State.Up
+        if is_chat_running:
+            return State.ChatActive
         return State.Listen
 
     @staticmethod
@@ -104,8 +111,10 @@ class StatusModel:
         port: int,
         sub: SubState = SubState.OK,
     ) -> str:
-        if sub == SubState.BindFailed:    return "BIND FAILED"
-        if sub == SubState.CompileFailed: return "COMPILE ERROR"
+        if sub == SubState.BindFailed:
+            return "BIND FAILED"
+        if sub == SubState.CompileFailed:
+            return "COMPILE ERROR"
         return {
             State.Up:         f"ONLINE :{port}",
             State.Listen:     "LISTENING",
@@ -118,10 +127,14 @@ class StatusModel:
         state: State,
         sub: SubState = SubState.OK,
     ) -> str:
-        if sub == SubState.BindFailed:    return "bind failed — port in use"
-        if sub == SubState.CompileFailed: return "compile failed"
-        if sub == SubState.Compiling:     return "compiling — clients wait"
-        if sub == SubState.PortMismatch:  return "port fallback — check config"
+        if sub == SubState.BindFailed:
+            return "bind failed — port in use"
+        if sub == SubState.CompileFailed:
+            return "compile failed"
+        if sub == SubState.Compiling:
+            return "compiling — clients wait"
+        if sub == SubState.PortMismatch:
+            return "port fallback — check config"
         return {
             State.Up:         "client connected",
             State.Listen:     "no client",
