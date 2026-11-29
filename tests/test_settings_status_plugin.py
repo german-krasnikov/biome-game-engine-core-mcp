@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import pytest
 
-
 # ── IEditorSettings ───────────────────────────────────────────────────────────
 
 def test_editor_settings_cannot_instantiate_directly():
@@ -24,7 +23,7 @@ def test_editor_settings_partial_impl_raises():
 
 
 def test_editor_settings_full_impl_instantiates():
-    from biome_editor.interfaces.settings import IEditorSettings, SecurityLevel, ToolPreset
+    from biome_editor.interfaces.settings import IEditorSettings, SecurityLevel
 
     class Concrete(IEditorSettings):
         def get_port(self): return 9500
@@ -85,7 +84,7 @@ def test_get_state_chat_active():
 
 
 def test_get_substate_priority():
-    from biome_editor.status_model import SubState, StatusModel
+    from biome_editor.status_model import StatusModel, SubState
     # bind_failed beats compile_failed
     assert StatusModel.get_substate(True, True, True, True) == SubState.BindFailed
     assert StatusModel.get_substate(False, False, False, True) == SubState.CompileFailed
@@ -103,7 +102,7 @@ def test_get_label_state_variants():
 
 
 def test_get_label_substate_overrides():
-    from biome_editor.status_model import State, SubState, StatusModel
+    from biome_editor.status_model import State, StatusModel, SubState
     assert StatusModel.get_label(State.Up, 9500, SubState.BindFailed) == "BIND FAILED"
     assert StatusModel.get_label(State.Up, 9500, SubState.CompileFailed) == "COMPILE ERROR"
 
@@ -117,7 +116,7 @@ def test_get_sub_state_variants():
 
 
 def test_get_sub_compiling():
-    from biome_editor.status_model import State, SubState, StatusModel
+    from biome_editor.status_model import State, StatusModel, SubState
     assert StatusModel.get_sub(State.Listen, SubState.Compiling) == "compiling — clients wait"
 
 
@@ -130,7 +129,7 @@ def test_get_pill_state_variants():
 
 
 def test_get_pill_error_substate():
-    from biome_editor.status_model import State, SubState, StatusModel
+    from biome_editor.status_model import State, StatusModel, SubState
     assert StatusModel.get_pill(State.Up, 9500, "Biome", SubState.BindFailed) == "Biome err"
     assert StatusModel.get_pill(State.Up, 9500, "Biome", SubState.CompileFailed) == "Biome err"
     assert StatusModel.get_pill(State.Up, 9500, "Biome", SubState.Compiling) == "Biome ..."

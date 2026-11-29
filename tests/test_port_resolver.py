@@ -2,9 +2,6 @@
 from __future__ import annotations
 
 import json
-import os
-
-import pytest
 
 from biome_editor.port_resolver import (
     backoff_delay_ms,

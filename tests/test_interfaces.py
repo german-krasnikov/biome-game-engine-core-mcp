@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import pytest
 
-
 # --- IEditorBridge ---
 
 def test_editor_bridge_cannot_instantiate_directly():

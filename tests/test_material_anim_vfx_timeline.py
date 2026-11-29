@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import pytest
 
-
 # --- IMaterialSystem ---
 
 def test_material_system_cannot_instantiate_directly():
@@ -166,12 +165,12 @@ def test_timeline_system_full_impl_instantiates():
 
 def test_interfaces_package_exports_new_interfaces():
     from biome_editor.interfaces import (
-        IMaterialSystem,
         IAnimationSystem,
-        IVFXSystem,
+        IMaterialSystem,
         ITimelineSystem,
-        MaterialPropertyType,
+        IVFXSystem,
         MaterialPropertyInfo,
+        MaterialPropertyType,
     )
     assert IMaterialSystem is not None
     assert IAnimationSystem is not None

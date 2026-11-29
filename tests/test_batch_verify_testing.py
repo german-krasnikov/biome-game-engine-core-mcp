@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import pytest
 
-
 # --- IBatchSystem ---
 
 def test_batch_cannot_instantiate():
@@ -102,7 +101,7 @@ def test_testing_full_impl():
 # --- Importable from top-level ---
 
 def test_importable_from_top_level():
-    from biome_editor.interfaces import IBatchSystem, IVerifySystem, ITestingSystem
+    from biome_editor.interfaces import IBatchSystem, ITestingSystem, IVerifySystem
     assert IBatchSystem is not None
     assert IVerifySystem is not None
     assert ITestingSystem is not None

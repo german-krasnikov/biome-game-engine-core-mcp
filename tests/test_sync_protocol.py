@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import pytest
 
-
 # --- SyncState enum ---
 
 def test_sync_state_has_expected_values():
@@ -26,7 +25,7 @@ def test_sync_state_is_str_enum():
 # --- SyncStatus dataclass ---
 
 def test_sync_status_defaults():
-    from biome_editor.sync_protocol import SyncStatus, SyncState
+    from biome_editor.sync_protocol import SyncState, SyncStatus
     s = SyncStatus(state=SyncState.IDLE)
     assert s.epoch == 0
     assert s.stamp == ""
@@ -34,7 +33,7 @@ def test_sync_status_defaults():
 
 
 def test_sync_status_is_frozen():
-    from biome_editor.sync_protocol import SyncStatus, SyncState
+    from biome_editor.sync_protocol import SyncState, SyncStatus
     s = SyncStatus(state=SyncState.READY)
     with pytest.raises((AttributeError, TypeError)):
         s.state = SyncState.FAILED  # type: ignore[misc]
@@ -43,32 +42,32 @@ def test_sync_status_is_frozen():
 # --- parse_sync_ack ---
 
 def test_parse_sync_ack_build_ok_reload_pending():
-    from biome_editor.sync_protocol import parse_sync_ack, SyncState
+    from biome_editor.sync_protocol import SyncState, parse_sync_ack
     status = parse_sync_ack("build: ok\nreload: pending")
     assert status.state == SyncState.RELOADING
 
 
 def test_parse_sync_ack_build_ok_reload_done():
-    from biome_editor.sync_protocol import parse_sync_ack, SyncState
+    from biome_editor.sync_protocol import SyncState, parse_sync_ack
     status = parse_sync_ack("build: ok\nreload: done")
     assert status.state == SyncState.READY
 
 
 def test_parse_sync_ack_build_failed():
-    from biome_editor.sync_protocol import parse_sync_ack, SyncState
+    from biome_editor.sync_protocol import SyncState, parse_sync_ack
     status = parse_sync_ack("build failed (exit 1): syntax error on line 42")
     assert status.state == SyncState.FAILED
     assert "syntax error" in status.error
 
 
 def test_parse_sync_ack_build_ok_no_reload():
-    from biome_editor.sync_protocol import parse_sync_ack, SyncState
+    from biome_editor.sync_protocol import SyncState, parse_sync_ack
     status = parse_sync_ack("build: ok")
     assert status.state == SyncState.READY
 
 
 def test_parse_sync_ack_empty_string():
-    from biome_editor.sync_protocol import parse_sync_ack, SyncState
+    from biome_editor.sync_protocol import SyncState, parse_sync_ack
     status = parse_sync_ack("")
     assert status.state == SyncState.IDLE
 
@@ -88,61 +87,61 @@ def test_parse_sync_ack_stamp_extracted():
 # --- should_wait_for_reconnect ---
 
 def test_should_wait_building():
-    from biome_editor.sync_protocol import should_wait_for_reconnect, SyncState, SyncStatus
+    from biome_editor.sync_protocol import SyncState, SyncStatus, should_wait_for_reconnect
     assert should_wait_for_reconnect(SyncStatus(state=SyncState.BUILDING)) is True
 
 
 def test_should_wait_reloading():
-    from biome_editor.sync_protocol import should_wait_for_reconnect, SyncState, SyncStatus
+    from biome_editor.sync_protocol import SyncState, SyncStatus, should_wait_for_reconnect
     assert should_wait_for_reconnect(SyncStatus(state=SyncState.RELOADING)) is True
 
 
 def test_should_not_wait_ready():
-    from biome_editor.sync_protocol import should_wait_for_reconnect, SyncState, SyncStatus
+    from biome_editor.sync_protocol import SyncState, SyncStatus, should_wait_for_reconnect
     assert should_wait_for_reconnect(SyncStatus(state=SyncState.READY)) is False
 
 
 def test_should_not_wait_failed():
-    from biome_editor.sync_protocol import should_wait_for_reconnect, SyncState, SyncStatus
+    from biome_editor.sync_protocol import SyncState, SyncStatus, should_wait_for_reconnect
     assert should_wait_for_reconnect(SyncStatus(state=SyncState.FAILED)) is False
 
 
 def test_should_not_wait_idle():
-    from biome_editor.sync_protocol import should_wait_for_reconnect, SyncState, SyncStatus
+    from biome_editor.sync_protocol import SyncState, SyncStatus, should_wait_for_reconnect
     assert should_wait_for_reconnect(SyncStatus(state=SyncState.IDLE)) is False
 
 
 # --- is_terminal ---
 
 def test_is_terminal_ready():
-    from biome_editor.sync_protocol import is_terminal, SyncState
+    from biome_editor.sync_protocol import SyncState, is_terminal
     assert is_terminal(SyncState.READY) is True
 
 
 def test_is_terminal_failed():
-    from biome_editor.sync_protocol import is_terminal, SyncState
+    from biome_editor.sync_protocol import SyncState, is_terminal
     assert is_terminal(SyncState.FAILED) is True
 
 
 def test_is_terminal_idle():
-    from biome_editor.sync_protocol import is_terminal, SyncState
+    from biome_editor.sync_protocol import SyncState, is_terminal
     assert is_terminal(SyncState.IDLE) is True
 
 
 def test_is_not_terminal_building():
-    from biome_editor.sync_protocol import is_terminal, SyncState
+    from biome_editor.sync_protocol import SyncState, is_terminal
     assert is_terminal(SyncState.BUILDING) is False
 
 
 def test_is_not_terminal_reloading():
-    from biome_editor.sync_protocol import is_terminal, SyncState
+    from biome_editor.sync_protocol import SyncState, is_terminal
     assert is_terminal(SyncState.RELOADING) is False
 
 
 # --- Edge cases (reviewer findings) ---
 
 def test_parse_sync_ack_reload_building_maps_to_reloading():
-    from biome_editor.sync_protocol import parse_sync_ack, SyncState
+    from biome_editor.sync_protocol import SyncState, parse_sync_ack
     status = parse_sync_ack("build: ok\nreload: building")
     assert status.state == SyncState.RELOADING
 
@@ -154,7 +153,7 @@ def test_parse_sync_ack_non_numeric_epoch():
 
 
 def test_parse_sync_ack_build_failed_kv_format():
-    from biome_editor.sync_protocol import parse_sync_ack, SyncState
+    from biome_editor.sync_protocol import SyncState, parse_sync_ack
     status = parse_sync_ack("build: failed (exit 1): CS0117")
     assert status.state == SyncState.FAILED
     assert "failed" in status.error

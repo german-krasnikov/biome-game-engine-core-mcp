@@ -47,6 +47,6 @@ jobs:
       - uses: astral-sh/setup-uv@v4
         with:
           version: "0.5.6"
-      - run: uv sync
+      - run: uv sync --extra dev
       - name: Run tests
         run: uv run pytest tests -q --tb=short

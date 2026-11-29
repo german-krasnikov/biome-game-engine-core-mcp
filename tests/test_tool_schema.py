@@ -1,8 +1,6 @@
 """TDD tests for ToolSchema / ArgSchema / ToolEffect."""
 from __future__ import annotations
 
-import pytest
-
 
 def test_tool_effect_enum_values():
     from biome_editor.tool_schema import ToolEffect

@@ -7,7 +7,7 @@ Consumer: Unity (sync_unity), Godot (build_csharp), UE (sync_ue). Wire via IComp
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
 
 
