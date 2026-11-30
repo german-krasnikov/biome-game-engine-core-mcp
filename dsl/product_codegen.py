@@ -16,15 +16,19 @@ def run_project(dsl: Path, *, check: bool, source: Path, default_source: Path,
     cli = toolchain / "implementations/typescript/packages/biome/src/bin.mjs"
     command = [os.environ.get("BIOME_NODE", "node"), str(cli), "generate", "--project"]
     flags = ["--check"] if check else []
-    env = dict(os.environ, BIOME_PRODUCT_PYTHON=sys.executable)
+    manifest = (dsl / "biome.project").read_text()
+    pin = next(line.split()[1] for line in manifest.splitlines() if line.startswith("TOOLCHAIN "))
+    actual = subprocess.check_output(["git", "-C", str(toolchain), "rev-parse", "HEAD"], text=True).strip()
+    if actual != pin:
+        print(f"Toolchain mismatch: {toolchain} is {actual}, {dsl} requires {pin}", file=sys.stderr)
+        return 1
     if not native_args:
-        return subprocess.call([*command, str(dsl), *flags], cwd=dsl.parent, env=env)
+        return subprocess.call([*command, str(dsl), *flags], cwd=dsl.parent)
 
     # Alternate input/output paths render the same declared templates as the normal build.
     # Only the native step receives product-specific CLI options.
     with TemporaryDirectory() as tmp:
         project = Path(tmp)
-        manifest = (dsl / "biome.project").read_text()
         manifest = manifest.replace("../../biome-game-engine-core-mcp/dsl/constructs",
                                     str(Path(__file__).resolve().parent / "constructs"))
         manifest = manifest.replace("{dir}/" + default_source.name, str(source))
@@ -35,11 +39,11 @@ def run_project(dsl: Path, *, check: bool, source: Path, default_source: Path,
                     manifest = manifest.replace(target, str(router / Path(target).name))
         manifest = "\n".join(line for line in manifest.splitlines() if " script " not in line)
         (project / "biome.project").write_text(manifest + "\n")
-        status = subprocess.call([*command, tmp, *flags], cwd=dsl.parent, env=env)
+        status = subprocess.call([*command, tmp, *flags], cwd=dsl.parent)
         if status:
             return status
         return subprocess.call([sys.executable, str(dsl / "generate.py"), "--native",
-                                *flags, *native_args], cwd=dsl.parent, env=env)
+                                *flags, *native_args], cwd=dsl.parent)
 
 
 def emit(outputs: dict[Path, str], *, check: bool) -> bool:
@@ -63,3 +67,24 @@ def content_lock(root: Path, sources: list[Path], targets: list[Path]) -> str:
                 for p in sorted(paths)}
     return json.dumps({"schema": 1, "sources": digests(sources), "targets": digests(targets)},
                       indent=2) + "\n"
+
+
+def read_tool_catalog(path: Path | str, no_default: object) -> list[dict]:
+    """Project validated compiler bindings onto the Python printers' existing input."""
+    import ast
+
+    here = Path(__file__).resolve().parent
+    toolchain = os.environ.get("BIOME_TOOLCHAIN") or os.environ.get("BIOME_DSL_ROOT") or here.parent.parent / "biome-dsl"
+    raw = subprocess.check_output([os.environ.get("BIOME_NODE", "node"), str(here / "read-tool-catalog.mjs"),
+                                   str(Path(toolchain).resolve()), str(Path(path).resolve())])
+    tools = json.loads(raw)
+    for tool in tools:
+        for arg in tool["args"]:
+            if arg["required"]:
+                arg["default"] = no_default
+            else:
+                try:
+                    arg["default"] = ast.literal_eval(arg["default"])
+                except (SyntaxError, ValueError):
+                    pass  # A symbolic default is a string.
+    return tools
