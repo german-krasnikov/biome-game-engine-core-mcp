@@ -1,0 +1,97 @@
+# RED test rows R1–R10 for the engine-core TOOL construct (C1 vertical slice).
+# Design: Plans/CONSUMER_PATTERNS_AUDIT/C1.md §Verification.
+# R1–R3: valid tools — csrouter and csargs output.
+# R4–R5: misspelled keywords — DECLARE_UNKNOWN_KEYWORD with position.
+# R6: duplicate ARG name — DECLARE_DUPLICATE.
+# R7: FORWARD without HANDLER — no ENSURE violation (HANDLER is optional).
+# R8: ARG with unknown type — DECLARE_SYNTAX on the atype field.
+# R9: TOOL with CMD override — csrouter uses CMD value not tool name (G4).
+# R10: duplicate CMD (ONCE violated) — CONSTRUCT_ITEM_ONCE at position.
+
+EXAMPLE R1 valid TOOL with FORWARD HANDLER MODULE and ARG int DEFAULT no CMD
+  SOURCE TOOL get_console CONSOLE RO "Get the last N console log entries."
+  SOURCE   FORWARD
+  SOURCE   HANDLER ConsoleCommands
+  SOURCE   MODULE console
+  SOURCE   LEVEL 1
+  SOURCE   ARG count int DEFAULT 50 "Number of entries"
+  SOURCE END
+  EXPECT rendered.csrouter "get_console" => ConsoleCommands.Handle(json),
+
+EXAMPLE R2 valid TOOL with no FORWARD BLAST EXPECT and ARG str DEFAULT empty string
+  SOURCE TOOL console_mark CONSOLE RW "Create a console watermark."
+  SOURCE   MODULE console
+  SOURCE   LEVEL 5
+  SOURCE   BLAST 1
+  SOURCE   EXPECT "mark:"
+  SOURCE   ARG label str DEFAULT '' "Optional label"
+  SOURCE END
+  EXPECT rendered.csargs internal static class ConsoleMarkArgs
+
+EXAMPLE R3 valid TOOL with FORWARD HANDLER and mixed required plus optional ARG
+  SOURCE TOOL get_console_since CONSOLE RO "Get console entries after a watermark."
+  SOURCE   FORWARD
+  SOURCE   HANDLER ConsoleCommands
+  SOURCE   MODULE console
+  SOURCE   LEVEL 5
+  SOURCE   ARG mark_id str "Mark ID from console_mark"
+  SOURCE   ARG count int DEFAULT 500 "Max entries"
+  SOURCE END
+  EXPECT rendered.csrouter "get_console_since" => ConsoleCommands.Handle(json),
+
+EXAMPLE R4 misspelled ARG keyword ARGG — must produce a positioned diagnostic not a silent drop
+  SOURCE TOOL get_console CONSOLE RO "Get the last N console log entries."
+  SOURCE   FORWARD
+  SOURCE   HANDLER ConsoleCommands
+  SOURCE   MODULE console
+  SOURCE   ARGG depth int "depth"
+  SOURCE END
+  EXPECT diagnostic DECLARE_UNKNOWN_KEYWORD at 5:3
+
+EXAMPLE R5 misspelled LEVEL keyword LEVL — must produce a positioned diagnostic not a silent drop
+  SOURCE TOOL console_clear CONSOLE RW "Clear the in-memory console log buffer."
+  SOURCE   FORWARD
+  SOURCE   HANDLER ConsoleCommands
+  SOURCE   MODULE console
+  SOURCE   LEVL 2
+  SOURCE END
+  EXPECT diagnostic DECLARE_UNKNOWN_KEYWORD at 5:3
+
+EXAMPLE R6 duplicate ARG name in a single TOOL
+  SOURCE TOOL get_console CONSOLE RO "Get the last N console log entries."
+  SOURCE   MODULE console
+  SOURCE   ARG count int DEFAULT 50 "Number of entries"
+  SOURCE   ARG count int DEFAULT 100 "Second count"
+  SOURCE END
+  EXPECT diagnostic DECLARE_DUPLICATE at 4:7
+
+EXAMPLE R7 FORWARD without HANDLER — no ENSURE violation HANDLER is optional
+  SOURCE TOOL console_clear CONSOLE RW "Clear the in-memory console log buffer."
+  SOURCE   FORWARD
+  SOURCE   MODULE console
+  SOURCE   LEVEL 2
+  SOURCE END
+  EXPECT rendered.pyparams 'console_clear': {
+
+EXAMPLE R8 ARG with unknown type uuid — enum violation
+  SOURCE TOOL get_console CONSOLE RO "Get the last N console log entries."
+  SOURCE   MODULE console
+  SOURCE   ARG id uuid "Entry ID"
+  SOURCE END
+  EXPECT diagnostic DECLARE_SYNTAX at 3:10
+
+EXAMPLE R9 valid TOOL with CMD override — csrouter emits CMD value not tool name
+  SOURCE TOOL godot_screenshot SCREENSHOT RO "Capture the editor viewport as PNG."
+  SOURCE   FORWARD
+  SOURCE   HANDLER ScreenshotCommands
+  SOURCE   CMD screenshot
+  SOURCE END
+  EXPECT rendered.csrouter "screenshot" => ScreenshotCommands.Handle(json),
+
+EXAMPLE R10 duplicate CMD violates ONCE — CONSTRUCT_ITEM_ONCE at second occurrence
+  SOURCE TOOL godot_screenshot SCREENSHOT RO "Capture the editor viewport as PNG."
+  SOURCE   HANDLER ScreenshotCommands
+  SOURCE   CMD screenshot
+  SOURCE   CMD other
+  SOURCE END
+  EXPECT diagnostic CONSTRUCT_ITEM_ONCE at 4:3
