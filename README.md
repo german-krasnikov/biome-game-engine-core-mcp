@@ -1,1 +1,63 @@
-Engine-agnostic ABCs for Biome MCP
+# biome-game-engine-core-mcp
+
+Engine-agnostic ABCs for Biome MCP editor integrations. Shared interface contracts
+implemented by [Unity](https://github.com/german-krasnikov/unity-biome-mcp),
+[Godot](https://github.com/german-krasnikov/biome-godot-mcp), and
+[Unreal](https://github.com/german-krasnikov/biome-unreal-mcp).
+
+## 25 ABCs
+
+| Interface | Methods | Consumers |
+|---|---|---|
+| `ISceneGraph` | get_tree, find_nodes, create_node, delete_node, instance_scene, open_scene, save_scene | Unity, Godot, UE |
+| `IPropertySystem` | get_properties, set_property | Unity, Godot, UE |
+| `IAssetManager` | list_assets, get_asset_info | Godot, UE |
+| `IConsoleLog` | get_logs, mark, get_since | Unity, Godot, UE |
+| `IViewportCapture` | screenshot, screenshot_game | Unity, Godot, UE |
+| `ICompileSystem` | get_errors, is_compiling, sync | Unity, Godot, UE |
+| `IPlayMode` | enter, exit, is_playing, get_state | Unity, Godot, UE |
+| `ISignalSystem` | list_signals, connect_signal, disconnect_signal, get_connections | Unity, Godot, UE |
+| `INodeOps` | rename, reparent, duplicate, describe, call_method | Unity, Godot, UE |
+| `IFilesystem` | read_file, write_file, list_dir, search_files | Unity, Godot, UE |
+| `IProjectSettings` | get_setting, set_setting | Unity, Godot, UE |
+| `IEditorOps` | undo, get_selection, select_node, describe_class | Unity, Godot, UE |
+| `ITransformSystem` | set_transform, get_spatial_context | Unity, Godot, UE |
+| `IMaterialSystem` | create_material, get_material, set_property, assign, list_properties | Unity, Godot, UE |
+| `IAnimationSystem` | list, get, play, stop, set_property | Unity, Godot, UE |
+| `IVFXSystem` | get, set_property, play, stop | Unity, Godot, UE |
+| `ITimelineSystem` | list_tracks, add_track, set_keyframe, get_keyframes, remove_track, play, stop | Unity, Godot, UE |
+| `IEditorBridge` | connect, disconnect, send, connected, status | UE |
+| `IEditorSettings` | get/set port, security, tool enable/disable, presets | Godot |
+| `IBatchSystem` | execute_batch | Unity, Godot, UE |
+| `IVerifySystem` | validate_references, scan_scene, verify_after_change | Unity, Godot, UE |
+| `ITestingSystem` | run_tests, get_test_run | Unity, Godot, UE |
+| `IPlugin` / `IPluginConfig` / `IPluginHost` | Plugin lifecycle (infrastructure) | — |
+
+## Utilities
+
+- `errors.py` — `EditorUnavailableError`, `CommandTimeoutError`, `ProtocolError`
+- `port_resolver.py` — port validation, free port discovery, backoff
+- `status_model.py` — `State`, `SubState`, `StatusColor`, `StatusModel`
+- `sync_protocol.py` — `SyncState`, `SyncStatus`, parse/check helpers
+- `tool_schema.py` — `ToolEffect`, `ArgSchema`, `ToolSchema`
+
+## Install
+
+```bash
+pip install -e .
+# or as optional dependency in an engine:
+# biome-editor-core = { path = "../../biome-game-engine-core-mcp" }
+```
+
+## Tests
+
+```bash
+uv run pytest tests -q   # 161 tests
+```
+
+## Related Projects
+
+- [biome-mcp](https://github.com/german-krasnikov/biome-mcp) — shared MCP/CLI framework
+- [unity-biome-mcp](https://github.com/german-krasnikov/unity-biome-mcp) — Unity (110 tools)
+- [biome-godot-mcp](https://github.com/german-krasnikov/biome-godot-mcp) — Godot (126 tools)
+- [biome-unreal-mcp](https://github.com/german-krasnikov/biome-unreal-mcp) — Unreal (107 tools)
