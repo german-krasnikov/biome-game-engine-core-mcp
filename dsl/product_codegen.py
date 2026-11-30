@@ -1,6 +1,7 @@
 """Run an engine's pinned project and its product-specific native generation step."""
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import os
@@ -29,14 +30,17 @@ def run_project(dsl: Path, *, check: bool, source: Path, default_source: Path,
     # Only the native step receives product-specific CLI options.
     with TemporaryDirectory() as tmp:
         project = Path(tmp)
-        manifest = manifest.replace("../../biome-game-engine-core-mcp/dsl/constructs",
-                                    str(Path(__file__).resolve().parent / "constructs"))
-        manifest = manifest.replace("{dir}/" + default_source.name, str(source))
+        (project / "constructs").symlink_to(Path(__file__).resolve().parent / "constructs", target_is_directory=True)
+        (project / default_source.name).symlink_to(source)
+        if not check:
+            router.mkdir(parents=True, exist_ok=True)
+        (project / "editor").symlink_to(router, target_is_directory=True)
+        manifest = manifest.replace("../../biome-game-engine-core-mcp/dsl/constructs", "constructs")
         for line in manifest.splitlines():
             if " render " in line:
                 target = line.split()[-1]
                 if (dsl / target.replace("{dir}/", "")).resolve().parent == default_router:
-                    manifest = manifest.replace(target, str(router / Path(target).name))
+                    manifest = manifest.replace(target, "{dir}/editor/" + Path(target).name)
         manifest = "\n".join(line for line in manifest.splitlines() if " script " not in line)
         (project / "biome.project").write_text(manifest + "\n")
         status = subprocess.call([*command, tmp, *flags], cwd=dsl.parent)
@@ -71,8 +75,6 @@ def content_lock(root: Path, sources: list[Path], targets: list[Path]) -> str:
 
 def read_tool_catalog(path: Path | str, no_default: object) -> list[dict]:
     """Project validated compiler bindings onto the Python printers' existing input."""
-    import ast
-
     here = Path(__file__).resolve().parent
     toolchain = Path(os.environ.get("BIOME_DSL_ROOT", here.parent.parent / "biome-dsl"))
     cli = Path(os.environ.get("BIOME_CLI", toolchain / "implementations/typescript/packages/biome/src/bin.mjs"))
