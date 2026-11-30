@@ -74,9 +74,10 @@ def read_tool_catalog(path: Path | str, no_default: object) -> list[dict]:
     import ast
 
     here = Path(__file__).resolve().parent
-    toolchain = os.environ.get("BIOME_TOOLCHAIN") or os.environ.get("BIOME_DSL_ROOT") or here.parent.parent / "biome-dsl"
+    toolchain = Path(os.environ.get("BIOME_DSL_ROOT", here.parent.parent / "biome-dsl"))
+    cli = Path(os.environ.get("BIOME_CLI", toolchain / "implementations/typescript/packages/biome/src/bin.mjs"))
     raw = subprocess.check_output([os.environ.get("BIOME_NODE", "node"), str(here / "read-tool-catalog.mjs"),
-                                   str(Path(toolchain).resolve()), str(Path(path).resolve())])
+                                   str(cli.resolve()), str(Path(path).resolve())])
     tools = json.loads(raw)
     for tool in tools:
         for arg in tool["args"]:

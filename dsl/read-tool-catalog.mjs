@@ -1,9 +1,9 @@
 // Project-specific projection of the validated TOOL surface, shared by both native generators.
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const [toolchain, source] = process.argv.slice(2);
-const host = resolve(toolchain, 'implementations/typescript/packages/biome/src/support/render-surface.mjs');
+const [cli, source] = process.argv.slice(2);
+const host = resolve(dirname(cli), 'support/render-surface.mjs');
 const { readSurfaceSource } = await import(pathToFileURL(host));
 const uses = readSurfaceSource(source, { dir: import.meta.dirname, constructDirs: ['constructs'] });
 const fields = bindings => Object.fromEntries([...bindings].map(([key, value]) => [key, value.raw]));
