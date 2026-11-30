@@ -121,21 +121,30 @@ EXAMPLE R13 valid TOOL — cpproster emits roster entry with name category effec
   SOURCE END
   EXPECT rendered.cpproster {TEXT("get_scene_tree"), TEXT("SCENE"), TEXT("RO"), TEXT("")},
 
-EXAMPLE R14 valid TOOL with HANDLER — pyabc DISTINCT emits class declaration and method stub
+EXAMPLE R14 valid TOOL with HANDLER and IFACE — pyabc emits I-prefixed class and {iface} method stub
   SOURCE TOOL list_anims ANIMATION RO "List animations on an object."
   SOURCE   HANDLER FAnimationCommands
+  SOURCE   IFACE list_animations
   SOURCE   ARG label str "Actor display label"
   SOURCE END
-  EXPECT rendered.pyabc class FAnimationCommands(ABC):
+  EXPECT rendered.pyabc class IFAnimationCommands(ABC):
   EXPECT rendered.pyabc @abstractmethod
-  EXPECT rendered.pyabc async def list_anims(
+  EXPECT rendered.pyabc async def list_animations(
   EXPECT rendered.pyabc label: str,
   EXPECT rendered.pyabc ) -> dict: ...
 
-EXAMPLE R15 valid TOOL with HANDLER and no ARG — pyabc emits no-arg method stub
+EXAMPLE R15 valid TOOL with HANDLER and no IFACE — pyabc emits only the I-prefixed class header
   SOURCE TOOL stop_anim ANIMATION RW "Stop the current animation."
   SOURCE   HANDLER FAnimationCommands
   SOURCE END
-  EXPECT rendered.pyabc class FAnimationCommands(ABC):
-  EXPECT rendered.pyabc async def stop_anim(
+  EXPECT rendered.pyabc class IFAnimationCommands(ABC):
+
+EXAMPLE R16 valid TOOL with IFACE and no ARG — pyabc emits no-arg abstract method
+  SOURCE TOOL take_screenshot SCREENSHOT RO "Capture the viewport."
+  SOURCE   HANDLER FScreenshotCommands
+  SOURCE   IFACE capture_viewport
+  SOURCE END
+  EXPECT rendered.pyabc class IFScreenshotCommands(ABC):
+  EXPECT rendered.pyabc @abstractmethod
+  EXPECT rendered.pyabc async def capture_viewport(
   EXPECT rendered.pyabc ) -> dict: ...
