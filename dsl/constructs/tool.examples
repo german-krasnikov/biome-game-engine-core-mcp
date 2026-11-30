@@ -102,6 +102,7 @@ EXAMPLE R11 valid TOOL with CMD override — cpprouter uses CMD value not tool n
   SOURCE   HANDLER FScreenshotCommands
   SOURCE   CMD screenshot
   SOURCE END
+  EXPECT rendered.cpprouter #include "Commands/FScreenshotCommands.h"
   EXPECT rendered.cpprouter if (Cmd == TEXT("screenshot")) return FScreenshotCommands::Handle(Cmd, Json, Id);
 
 EXAMPLE R12 valid TOOL without CMD — cpprouter uses tool name as routing key
@@ -109,6 +110,7 @@ EXAMPLE R12 valid TOOL without CMD — cpprouter uses tool name as routing key
   SOURCE   FORWARD
   SOURCE   HANDLER FSceneCommands
   SOURCE END
+  EXPECT rendered.cpprouter #include "Commands/FSceneCommands.h"
   EXPECT rendered.cpprouter if (Cmd == TEXT("get_scene_tree")) return FSceneCommands::Handle(Cmd, Json, Id);
 
 EXAMPLE R13 valid TOOL — cpproster emits roster entry with name category effect
@@ -118,3 +120,22 @@ EXAMPLE R13 valid TOOL — cpproster emits roster entry with name category effec
   SOURCE   TAG experimental
   SOURCE END
   EXPECT rendered.cpproster {TEXT("get_scene_tree"), TEXT("SCENE"), TEXT("RO"), TEXT("")},
+
+EXAMPLE R14 valid TOOL with HANDLER — pyabc DISTINCT emits class declaration and method stub
+  SOURCE TOOL list_anims ANIMATION RO "List animations on an object."
+  SOURCE   HANDLER FAnimationCommands
+  SOURCE   ARG label str "Actor display label"
+  SOURCE END
+  EXPECT rendered.pyabc class FAnimationCommands(ABC):
+  EXPECT rendered.pyabc @abstractmethod
+  EXPECT rendered.pyabc async def list_anims(
+  EXPECT rendered.pyabc label: str,
+  EXPECT rendered.pyabc ) -> dict: ...
+
+EXAMPLE R15 valid TOOL with HANDLER and no ARG — pyabc emits no-arg method stub
+  SOURCE TOOL stop_anim ANIMATION RW "Stop the current animation."
+  SOURCE   HANDLER FAnimationCommands
+  SOURCE END
+  EXPECT rendered.pyabc class FAnimationCommands(ABC):
+  EXPECT rendered.pyabc async def stop_anim(
+  EXPECT rendered.pyabc ) -> dict: ...
