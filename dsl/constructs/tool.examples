@@ -95,3 +95,26 @@ EXAMPLE R10 duplicate CMD violates ONCE — CONSTRUCT_ITEM_ONCE at second occurr
   SOURCE   CMD other
   SOURCE END
   EXPECT diagnostic CONSTRUCT_ITEM_ONCE at 4:3
+
+EXAMPLE R11 valid TOOL with CMD override — cpprouter uses CMD value not tool name
+  SOURCE TOOL godot_screenshot SCREENSHOT RO "Capture the editor viewport as PNG."
+  SOURCE   FORWARD
+  SOURCE   HANDLER FScreenshotCommands
+  SOURCE   CMD screenshot
+  SOURCE END
+  EXPECT rendered.cpprouter if (Cmd == TEXT("screenshot")) return FScreenshotCommands::Handle(Cmd, Json, Id);
+
+EXAMPLE R12 valid TOOL without CMD — cpprouter uses tool name as routing key
+  SOURCE TOOL get_scene_tree SCENE RO "Get the actor hierarchy."
+  SOURCE   FORWARD
+  SOURCE   HANDLER FSceneCommands
+  SOURCE END
+  EXPECT rendered.cpprouter if (Cmd == TEXT("get_scene_tree")) return FSceneCommands::Handle(Cmd, Json, Id);
+
+EXAMPLE R13 valid TOOL — cpproster emits roster entry with name category effect
+  SOURCE TOOL get_scene_tree SCENE RO "Get the actor hierarchy."
+  SOURCE   FORWARD
+  SOURCE   HANDLER FSceneCommands
+  SOURCE   TAG experimental
+  SOURCE END
+  EXPECT rendered.cpproster {TEXT("get_scene_tree"), TEXT("SCENE"), TEXT("RO"), TEXT("")},
