@@ -4,7 +4,7 @@ from .animation import IAnimationSystem
 from .assets import IAssetManager
 from .batch import IBatchSystem
 from .compilation import ICompileSystem
-from .console import IConsoleLog
+from .console import IConsoleLog, CONSOLE_NO_ENTRIES, CONSOLE_NO_ENTRIES_SINCE
 from .editor_bridge import IEditorBridge
 from .editor_ops import IEditorOps
 from .filesystem import IFilesystem

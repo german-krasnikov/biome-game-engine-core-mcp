@@ -1,0 +1,32 @@
+SURFACE contracts
+# Engine-agnostic interface contracts — sentinels, error counting rules, validation invariants.
+# Source of truth for behaviour that all engine implementations MUST follow.
+# Consumers: unity-biome-mcp, biome-godot-mcp, biome-unreal-mcp.
+
+# ── Console ──────────────────────────────────────────────────────────────────
+
+CONST CONSOLE_NO_ENTRIES "(no console entries)"
+CONST CONSOLE_NO_ENTRIES_SINCE "(no entries since mark)"
+
+# IConsoleLog.get_logs MUST return CONSOLE_NO_ENTRIES, not "", when buffer is empty.
+# IConsoleLog.get_since MUST return CONSOLE_NO_ENTRIES_SINCE when no new entries since mark.
+
+# ── Verification ─────────────────────────────────────────────────────────────
+
+# IVerifySystem.validate_references error count MUST include missing refs.
+# A summary "0 errors" with unreported MISSING refs is a contract violation.
+# Correct: totalErrors = broken_scripts + missing_refs
+
+# ── Screenshot ───────────────────────────────────────────────────────────────
+
+# IViewportCapture.screenshot MUST NOT block the game thread (render thread deadlock).
+# If inline base64 would deadlock (UE5), return file path instead.
+# Response path and overlay/warning MUST be in separate fields.
+
+# ── Port Resolution ──────────────────────────────────────────────────────────
+
+# Port files MUST be sorted by mtime (newest first), not by port number.
+# Dead-PID port files MUST be cleaned on discovery.
+# CLI without --port MUST resolve to the newest port file for the current project.
+
+END
