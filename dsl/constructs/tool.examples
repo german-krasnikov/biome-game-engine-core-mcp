@@ -102,7 +102,7 @@ EXAMPLE R11 valid TOOL with CMD override — cpprouter uses CMD value not tool n
   SOURCE   HANDLER FScreenshotCommands
   SOURCE   CMD screenshot
   SOURCE END
-  EXPECT rendered.cpprouter #include "Commands/FScreenshotCommands.h"
+  EXPECT rendered.cppheaders #include "Commands/ScreenshotCommands.h"
   EXPECT rendered.cpprouter if (Cmd == TEXT("screenshot")) return FScreenshotCommands::Handle(Cmd, Json, Id);
 
 EXAMPLE R12 valid TOOL without CMD — cpprouter uses tool name as routing key
@@ -110,7 +110,7 @@ EXAMPLE R12 valid TOOL without CMD — cpprouter uses tool name as routing key
   SOURCE   FORWARD
   SOURCE   HANDLER FSceneCommands
   SOURCE END
-  EXPECT rendered.cpprouter #include "Commands/FSceneCommands.h"
+  EXPECT rendered.cppheaders #include "Commands/SceneCommands.h"
   EXPECT rendered.cpprouter if (Cmd == TEXT("get_scene_tree")) return FSceneCommands::Handle(Cmd, Json, Id);
 
 EXAMPLE R13 valid TOOL — cpproster emits roster entry with name category effect
@@ -119,7 +119,8 @@ EXAMPLE R13 valid TOOL — cpproster emits roster entry with name category effec
   SOURCE   HANDLER FSceneCommands
   SOURCE   TAG experimental
   SOURCE END
-  EXPECT rendered.cpproster {TEXT("get_scene_tree"), TEXT("SCENE"), TEXT("RO"), TEXT("")},
+  EXPECT rendered.cpproster {TEXT("get_scene_tree"), TEXT("SCENE"), TEXT("RO"), TEXT("")
+  EXPECT rendered.cpproster TEXT("experimental")
 
 EXAMPLE R14 valid TOOL with HANDLER and IFACE — pyabc emits I-prefixed class and {iface} method stub
   SOURCE TOOL list_anims ANIMATION RO "List animations on an object."
