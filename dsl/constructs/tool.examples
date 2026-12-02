@@ -119,8 +119,7 @@ EXAMPLE R13 valid TOOL — cpproster emits roster entry with name category effec
   SOURCE   HANDLER FSceneCommands
   SOURCE   TAG experimental
   SOURCE END
-  EXPECT rendered.cpproster {TEXT("get_scene_tree"), TEXT("SCENE"), TEXT("RO"), TEXT("")
-  EXPECT rendered.cpproster TEXT("experimental")
+  EXPECT rendered.cpproster {TEXT("get_scene_tree"), TEXT("SCENE"), TEXT("RO"), TEXT("")},
 
 EXAMPLE R14 valid TOOL with HANDLER and IFACE — pyabc emits I-prefixed class and {iface} method stub
   SOURCE TOOL list_anims ANIMATION RO "List animations on an object."
