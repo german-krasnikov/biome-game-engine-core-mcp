@@ -66,13 +66,7 @@ CONSTRUCT TOOL VERSION 1 IR 1 SCOPE project
     END
   END
   TEMPLATE cpproster HEADER "#include \"ToolRoster.h\"\n\nconst FBiomeMCPToolEntry GToolRoster[] =\n{" FOOTER "};\nconst int32 GToolRosterCount = UE_ARRAY_COUNT(GToolRoster);" ESCAPE data
-    IF ANY HANDLER
-        {TEXT("{name}"), TEXT("{category}"), TEXT("{effect}"), TEXT("")
-    EACH TAG JOIN " TEXT(\",\")"
-            TEXT("{tag}")
-    END
-        },
-    END
+        {TEXT("{name}"), TEXT("{category}"), TEXT("{effect}"), TEXT("")},
   END
   TEMPLATE pyabc HEADER "from __future__ import annotations\n\nfrom abc import ABC, abstractmethod\nfrom typing import Any\n" ESCAPE data
     EACH HANDLER GROUPED
