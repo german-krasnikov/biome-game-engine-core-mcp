@@ -1,0 +1,20 @@
+EXAMPLE py_int
+  SOURCE CONST DEFAULT_PORT 9600
+  SOURCE END
+  EXPECT rendered.pyconst DEFAULT_PORT = 9600
+
+EXAMPLE py_string
+  SOURCE CONST ENGINE "godot"
+  SOURCE END
+  EXPECT rendered.pyconst ENGINE = \"godot\"
+
+EXAMPLE cpp_define
+  SOURCE CONST HEARTBEAT_S 30
+  SOURCE END
+  EXPECT rendered.cppconst #define BIOME_HEARTBEAT_S 30
+
+EXAMPLE unknown_keyword
+  SOURCE CONST MAX_RETRIES 3
+  SOURCE   BADKEYWORD something
+  SOURCE END
+  EXPECT diagnostic DECLARE_UNKNOWN_KEYWORD at 2:3
