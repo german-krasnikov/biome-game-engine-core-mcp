@@ -78,7 +78,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "biome-mcp", git = "https://github.com/german-krasnikov/biome-mcp.git?rev=595fa241c579a3078a570d02f8087defdefd3073" },
+    { name = "biome-mcp", git = "https://github.com/german-krasnikov/biome-mcp.git?rev=09289f6049ff408abf269f43678fb1ee77adcf8e" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.0" },
     { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.23.0" },
 ]
@@ -87,7 +87,7 @@ provides-extras = ["dev"]
 [[package]]
 name = "biome-mcp"
 version = "0.2.0"
-source = { git = "https://github.com/german-krasnikov/biome-mcp.git?rev=595fa241c579a3078a570d02f8087defdefd3073#595fa241c579a3078a570d02f8087defdefd3073" }
+source = { git = "https://github.com/german-krasnikov/biome-mcp.git?rev=09289f6049ff408abf269f43678fb1ee77adcf8e#09289f6049ff408abf269f43678fb1ee77adcf8e" }
 dependencies = [
     { name = "fastmcp" },
 ]

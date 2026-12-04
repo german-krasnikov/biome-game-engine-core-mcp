@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Engine-agnostic ABCs for Biome MCP editor integrations"
 requires-python = ">=3.11"
 dependencies = [
-    "biome-mcp @ git+https://github.com/german-krasnikov/biome-mcp.git@595fa241c579a3078a570d02f8087defdefd3073",
+    "biome-mcp @ git+https://github.com/german-krasnikov/biome-mcp.git@09289f6049ff408abf269f43678fb1ee77adcf8e",
 ]
 
 [project.optional-dependencies]

@@ -48,8 +48,18 @@ Engine adapters depend on `biome-editor-core` at runtime. It installs the pinned
 
 ```bash
 pip install -e .
-# or as optional dependency in an engine:
-# biome-editor-core = { path = "../../biome-game-engine-core-mcp" }
+```
+
+## Shared DSL constructs
+
+`dsl/biome.project` pins the local compiler for this construct library. Engine projects render the shared TOOL and CONST templates into their own sources. From this checkout, use the built CLI at the pinned revision to regenerate and check the construct lock:
+
+```sh
+CLI=../biome-dsl/implementations/typescript/packages/biome/src/bin.mjs
+node "$CLI" lock update --project dsl
+node "$CLI" lock check --project dsl
+node "$CLI" verify --construct-examples dsl/constructs/tool.examples
+node "$CLI" verify --construct-examples dsl/constructs/const.examples
 ```
 
 ## Tests
