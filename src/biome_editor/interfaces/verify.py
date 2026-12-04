@@ -1,24 +1,34 @@
 from __future__ import annotations
 
+import json
 from abc import ABC, abstractmethod
 
-__all__ = ["IVerifySystem"]
+
+def reference_report(response: object) -> dict:
+    """Decode a native report. Preserve editor-specific details alongside the counts."""
+    if isinstance(response, str):
+        response = json.loads(response)
+    if not isinstance(response, dict):
+        raise ValueError("Expected a reference report object")
+    missing = response.get("missing_refs")
+    errors = response.get("errors")
+    if type(missing) is not int or type(errors) is not int or not 0 <= missing <= errors:
+        raise ValueError("Expected integer counts with 0 <= missing_refs <= errors")
+    return response
+
+
+def reference_counts(response: object) -> tuple[int, int]:
+    """Return (missing references, total errors) from a dict or its JSON encoding."""
+    report = reference_report(response)
+    return report["missing_refs"], report["errors"]
 
 
 class IVerifySystem(ABC):
-    """Scene verification and validation contract.
-
-    validate_references MUST count missing references in the error total.
-    A summary like ``"0 errors"`` with unreported MISSING refs is a contract
-    violation — MISSING refs are errors.
-    """
+    """Editor verification and validation contract."""
 
     @abstractmethod
     async def validate_references(self) -> dict:
-        """Check all asset references in the current scene for broken refs.
-
-        Return dict must include ``errors`` count that includes missing refs.
-        """
+        """Return missing_refs and errors. The total includes every missing reference."""
 
     @abstractmethod
     async def scan_scene(self) -> dict:

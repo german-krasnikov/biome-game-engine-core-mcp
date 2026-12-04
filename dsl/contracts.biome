@@ -13,9 +13,8 @@ CONST CONSOLE_NO_ENTRIES_SINCE "(no entries since mark)"
 
 # ── Verification ─────────────────────────────────────────────────────────────
 
-# IVerifySystem.validate_references error count MUST include missing refs.
-# A summary "0 errors" with unreported MISSING refs is a contract violation.
-# Correct: totalErrors = broken_scripts + missing_refs
+# The total includes missing references and any other validation errors.
+CONST VERIFY_REFERENCES_SCHEMA "{\"type\":\"object\",\"required\":[\"missing_refs\",\"errors\"],\"properties\":{\"missing_refs\":{\"type\":\"integer\",\"minimum\":0},\"errors\":{\"type\":\"integer\",\"minimum\":0}}}"
 
 # ── Screenshot ───────────────────────────────────────────────────────────────
 
