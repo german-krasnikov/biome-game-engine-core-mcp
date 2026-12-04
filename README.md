@@ -43,6 +43,9 @@ implemented by [Unity](https://github.com/german-krasnikov/unity-biome-mcp),
 
 ## Install
 
+Engine adapters depend on `biome-editor-core` at runtime. It installs the pinned
+`biome-mcp` framework and its FastMCP runtime.
+
 ```bash
 pip install -e .
 # or as optional dependency in an engine:
