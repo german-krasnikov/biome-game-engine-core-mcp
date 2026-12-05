@@ -1,18 +1,18 @@
 # Biome editor contracts
 
-Use shared Python contracts to connect game engines to Model Context Protocol (MCP) clients.
+Verify game-editor changes without mistaking incomplete scans or idle compilers for success.
 
 ## Watch the recorded examples
 
-The captures use the Cocos MCP adapter’s CLI and call the shared verification library directly.
+These requests apply the shared verification contracts to repeatable editor-report fixtures. No game editor is opened for these cases.
 
-**Claude Code → Bash → CLI** · Captured Bash calls and their actual standard output.
+**Claude Code** · Five short developer requests and the results observed in real tool runs.
 
-![Replay of five real Claude Code Bash calls and their recorded standard output.](docs/assets/readme-claude-code.svg)
+![Replay of five developer requests and their observed results.](docs/assets/readme-claude-code.svg)
 
-**Claude Desktop-style replay** · An illustration using recorded terminal results, not a live Claude conversation or MCP session.
+**Claude Desktop-style replay** · An illustrative conversation using the same observed results, not a recorded Desktop or native MCP session.
 
-![Illustrative Claude Desktop-style replay of five recorded terminal results.](docs/assets/readme-mcp.svg)
+![Illustrative Claude Desktop conversations showing the same requests and outcomes.](docs/assets/readme-mcp.svg)
 
 **System shell walkthrough** · Cocos provides one-shot CLI commands, not a built-in REPL.
 
@@ -25,7 +25,7 @@ The captures use the Cocos MCP adapter’s CLI and call the shared verification 
 <details>
 <summary>How to reproduce the replay</summary>
 
-Run the gallery commands through an independently configured terminal connector, or run them in your terminal and paste the results into Claude.
+Ask the questions in the capture page. To reproduce the results from Desktop, use a separately configured fixture connector or attach the recorded evidence. The illustration does not imply a built-in Desktop integration.
 
 </details>
 

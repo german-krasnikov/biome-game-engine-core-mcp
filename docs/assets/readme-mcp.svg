@@ -1,98 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="215" viewBox="0 0 980 215" role="img" aria-labelledby="reel-title reel-desc">
-<title id="reel-title">Illustrative Claude Desktop layout · captured CLI results</title>
-<desc id="reel-desc">Five captured results appear in an illustrative UI. This is not a Claude session. The gallery contains full static transcripts.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="266" viewBox="0 0 970 266" role="img" aria-labelledby="title description">
+<title id="title">Illustrative Claude Desktop conversation</title>
+<desc id="description">Illustrative desktop presentation of the same captured tasks, not a native integration.</desc>
 <style>
-    .task1 { animation: task1 22.810s steps(1,end) infinite }
-    @keyframes task1 { 0% { opacity:0 } 1.227532% { opacity:1 } 20.911881%,100% { opacity:0 } }
-    .cmd1 { animation: cmd1 22.810s linear infinite }
-    @keyframes cmd1 { 0% { clip-path:inset(0px 380px 0px 0px) } 1.227532% { clip-path:inset(0px 380px 0px 0px); animation-timing-function:steps(38,end) } 7.891276%,100% { clip-path:inset(0px) } }
-    .row1_0 { animation: row1_0 22.810s steps(1,end) infinite }
-    @keyframes row1_0 { 0% { opacity:0 } 9.031127% { opacity:1 } 20.911881%,100% { opacity:0 } }
-    .row1_1 { animation: row1_1 22.810s steps(1,end) infinite }
-    @keyframes row1_1 { 0% { opacity:0 } 9.732573% { opacity:1 } 20.911881%,100% { opacity:0 } }
-    .transition1 { animation: transition1 22.810s steps(1,end) infinite }
-    @keyframes transition1 { 0% { opacity:0 } 18.851381% { opacity:1 } 20.911881%,100% { opacity:0 } }
-    .task2 { animation: task2 22.810s steps(1,end) infinite }
-    @keyframes task2 { 0% { opacity:0 } 21.613327% { opacity:1 } 39.193336%,100% { opacity:0 } }
-    .cmd2 { animation: cmd2 22.810s linear infinite }
-    @keyframes cmd2 { 0% { clip-path:inset(0px 260px 0px 0px) } 21.613327% { clip-path:inset(0px 260px 0px 0px); animation-timing-function:steps(26,end) } 26.172731%,100% { clip-path:inset(0px) } }
-    .row2_0 { animation: row2_0 22.810s steps(1,end) infinite }
-    @keyframes row2_0 { 0% { opacity:0 } 27.312582% { opacity:1 } 39.193336%,100% { opacity:0 } }
-    .row2_1 { animation: row2_1 22.810s steps(1,end) infinite }
-    @keyframes row2_1 { 0% { opacity:0 } 28.014029% { opacity:1 } 39.193336%,100% { opacity:0 } }
-    .transition2 { animation: transition2 22.810s steps(1,end) infinite }
-    @keyframes transition2 { 0% { opacity:0 } 37.132836% { opacity:1 } 39.193336%,100% { opacity:0 } }
-    .task3 { animation: task3 22.810s steps(1,end) infinite }
-    @keyframes task3 { 0% { opacity:0 } 39.894783% { opacity:1 } 56.948707%,100% { opacity:0 } }
-    .cmd3 { animation: cmd3 22.810s linear infinite }
-    @keyframes cmd3 { 0% { clip-path:inset(0px 230px 0px 0px) } 39.894783% { clip-path:inset(0px 230px 0px 0px); animation-timing-function:steps(23,end) } 43.928102%,100% { clip-path:inset(0px) } }
-    .row3_0 { animation: row3_0 22.810s steps(1,end) infinite }
-    @keyframes row3_0 { 0% { opacity:0 } 45.067953% { opacity:1 } 56.948707%,100% { opacity:0 } }
-    .row3_1 { animation: row3_1 22.810s steps(1,end) infinite }
-    @keyframes row3_1 { 0% { opacity:0 } 45.769399% { opacity:1 } 56.948707%,100% { opacity:0 } }
-    .transition3 { animation: transition3 22.810s steps(1,end) infinite }
-    @keyframes transition3 { 0% { opacity:0 } 54.888207% { opacity:1 } 56.948707%,100% { opacity:0 } }
-    .task4 { animation: task4 22.810s steps(1,end) infinite }
-    @keyframes task4 { 0% { opacity:0 } 57.650153% { opacity:1 } 77.334502%,100% { opacity:0 } }
-    .cmd4 { animation: cmd4 22.810s linear infinite }
-    @keyframes cmd4 { 0% { clip-path:inset(0px 380px 0px 0px) } 57.650153% { clip-path:inset(0px 380px 0px 0px); animation-timing-function:steps(38,end) } 64.313897%,100% { clip-path:inset(0px) } }
-    .row4_0 { animation: row4_0 22.810s steps(1,end) infinite }
-    @keyframes row4_0 { 0% { opacity:0 } 65.453748% { opacity:1 } 77.334502%,100% { opacity:0 } }
-    .row4_1 { animation: row4_1 22.810s steps(1,end) infinite }
-    @keyframes row4_1 { 0% { opacity:0 } 66.155195% { opacity:1 } 77.334502%,100% { opacity:0 } }
-    .transition4 { animation: transition4 22.810s steps(1,end) infinite }
-    @keyframes transition4 { 0% { opacity:0 } 75.274003% { opacity:1 } 77.334502%,100% { opacity:0 } }
-    .task5 { animation: task5 22.810s steps(1,end) infinite }
-    @keyframes task5 { 0% { opacity:0 } 78.035949% { opacity:1 } 99.298553%,100% { opacity:0 } }
-    .cmd5 { animation: cmd5 22.810s linear infinite }
-    @keyframes cmd5 { 0% { clip-path:inset(0px 470px 0px 0px) } 78.035949% { clip-path:inset(0px 470px 0px 0px); animation-timing-function:steps(47,end) } 86.277948%,100% { clip-path:inset(0px) } }
-    .row5_0 { animation: row5_0 22.810s steps(1,end) infinite }
-    @keyframes row5_0 { 0% { opacity:0 } 87.417799% { opacity:1 } 99.298553%,100% { opacity:0 } }
-    .row5_1 { animation: row5_1 22.810s steps(1,end) infinite }
-    @keyframes row5_1 { 0% { opacity:0 } 88.119246% { opacity:1 } 99.298553%,100% { opacity:0 } }
-    .transition5 { animation: transition5 22.810s steps(1,end) infinite }
-    @keyframes transition5 { 0% { opacity:0 } 97.238053% { opacity:1 } 99.298553%,100% { opacity:0 } }
-.clean { opacity:0 }
-@media (prefers-reduced-motion: reduce) {
-  svg * { animation:none !important }
-  .task:not(.task1), .clearprompt1, .transition1 { opacity:0 }
-  .task1 { opacity:1 }
-}
+.task1 { animation: task1 25s steps(1,end) infinite }
+@keyframes task1 { 0% { opacity:0 } 0.3600% { opacity:1 } 19.5200%,100% { opacity:0 } }
+.activity1 { animation: activity1 25s steps(1,end) infinite }
+@keyframes activity1 { 0% { opacity:0 } 4.3600% { opacity:1 } 8.7600%,100% { opacity:0 } }
+.answer1 { animation: answer1 25s steps(1,end) infinite }
+@keyframes answer1 { 0% { opacity:0 } 8.7600% { opacity:1 } 19.5200%,100% { opacity:0 } }
+.task2 { animation: task2 25s steps(1,end) infinite }
+@keyframes task2 { 0% { opacity:0 } 20.3600% { opacity:1 } 39.5200%,100% { opacity:0 } }
+.activity2 { animation: activity2 25s steps(1,end) infinite }
+@keyframes activity2 { 0% { opacity:0 } 24.3600% { opacity:1 } 28.7600%,100% { opacity:0 } }
+.answer2 { animation: answer2 25s steps(1,end) infinite }
+@keyframes answer2 { 0% { opacity:0 } 28.7600% { opacity:1 } 39.5200%,100% { opacity:0 } }
+.task3 { animation: task3 25s steps(1,end) infinite }
+@keyframes task3 { 0% { opacity:0 } 40.3600% { opacity:1 } 59.5200%,100% { opacity:0 } }
+.activity3 { animation: activity3 25s steps(1,end) infinite }
+@keyframes activity3 { 0% { opacity:0 } 44.3600% { opacity:1 } 48.7600%,100% { opacity:0 } }
+.answer3 { animation: answer3 25s steps(1,end) infinite }
+@keyframes answer3 { 0% { opacity:0 } 48.7600% { opacity:1 } 59.5200%,100% { opacity:0 } }
+.task4 { animation: task4 25s steps(1,end) infinite }
+@keyframes task4 { 0% { opacity:0 } 60.3600% { opacity:1 } 79.5200%,100% { opacity:0 } }
+.activity4 { animation: activity4 25s steps(1,end) infinite }
+@keyframes activity4 { 0% { opacity:0 } 64.3600% { opacity:1 } 68.7600%,100% { opacity:0 } }
+.answer4 { animation: answer4 25s steps(1,end) infinite }
+@keyframes answer4 { 0% { opacity:0 } 68.7600% { opacity:1 } 79.5200%,100% { opacity:0 } }
+.task5 { animation: task5 25s steps(1,end) infinite }
+@keyframes task5 { 0% { opacity:0 } 80.3600% { opacity:1 } 99.5200%,100% { opacity:0 } }
+.activity5 { animation: activity5 25s steps(1,end) infinite }
+@keyframes activity5 { 0% { opacity:0 } 84.3600% { opacity:1 } 88.7600%,100% { opacity:0 } }
+.answer5 { animation: answer5 25s steps(1,end) infinite }
+@keyframes answer5 { 0% { opacity:0 } 88.7600% { opacity:1 } 99.5200%,100% { opacity:0 } }
+@media (prefers-reduced-motion: reduce) { svg * { animation:none !important } .task:not(.task1) { opacity:0 } .task1,.answer1 { opacity:1 } .activity1 { opacity:0 } }
 </style>
-<rect x="1" y="1" width="978" height="213" rx="14" fill="#F5F2ED" stroke="#54483C"/>
-<path d="M1 43H979" stroke="#54483C" stroke-opacity=".35"/>
-<circle cx="27" cy="23" r="5" fill="#B96F51"/>
-<text x="42" y="29" fill="#372A22" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Illustrative Claude Desktop layout · captured CLI results</text>
-<g font-family="Menlo, Consolas, monospace" font-size="16">
-  <g class="task task1" aria-hidden="true">
-<rect x="28" y="58" width="924" height="43" rx="8" fill="#FFFFFF"/><text class="cmd1" x="48" y="86" fill="#372A22" textLength="380" lengthAdjust="spacingAndGlyphs">Find the combined verification command</text><text x="32" y="124" fill="#372A22" font-weight="600">Recorded adapter result</text>
-    <text class="row1_0" x="30" y="153" fill="#54483C" xml:space="preserve">verify_after_change() [RO]</text>
-    <text class="row1_1" x="30" y="177" fill="#54483C" xml:space="preserve">Check active-scene asset references and Creator’s latest observed compilation status.</text>
-    <text class="transition1" opacity="0" x="30" y="203" fill="#54483C">Starting a new conversation…</text>
-  </g>
-  <g class="task task2" opacity="0" aria-hidden="true">
-<rect x="28" y="58" width="924" height="43" rx="8" fill="#FFFFFF"/><text class="cmd2" x="48" y="86" fill="#372A22" textLength="260" lengthAdjust="spacingAndGlyphs">Inspect compilation errors</text><text x="32" y="124" fill="#372A22" font-weight="600">Recorded adapter result</text>
-    <text class="row2_0" x="30" y="153" fill="#54483C" xml:space="preserve">get_compile_errors() [RO]</text>
-    <text class="row2_1" x="30" y="177" fill="#54483C" xml:space="preserve">Read errors reported by the latest Creator script compilation.</text>
-    <text class="transition2" opacity="0" x="30" y="203" fill="#54483C">Starting a new conversation…</text>
-  </g>
-  <g class="task task3" opacity="0" aria-hidden="true">
-<rect x="28" y="58" width="924" height="43" rx="8" fill="#FFFFFF"/><text class="cmd3" x="48" y="86" fill="#372A22" textLength="230" lengthAdjust="spacingAndGlyphs">Find the reference scan</text><text x="32" y="124" fill="#372A22" font-weight="600">Recorded adapter result</text>
-    <text class="row3_0" x="30" y="153" fill="#54483C" xml:space="preserve">validate_references() [RO]</text>
-    <text class="row3_1" x="30" y="177" fill="#54483C" xml:space="preserve">Check project asset references in the active scene and count missing references as errors.</text>
-    <text class="transition3" opacity="0" x="30" y="203" fill="#54483C">Starting a new conversation…</text>
-  </g>
-  <g class="task task4" opacity="0" aria-hidden="true">
-<rect x="28" y="58" width="924" height="43" rx="8" fill="#FFFFFF"/><text class="cmd4" x="48" y="86" fill="#372A22" textLength="380" lengthAdjust="spacingAndGlyphs">Validate an editor verification report</text><text x="32" y="124" fill="#372A22" font-weight="600">Recorded adapter result</text>
-    <text class="row4_0" x="30" y="153" fill="#54483C" xml:space="preserve">Compiler: idle</text>
-    <text class="row4_1" x="30" y="177" fill="#54483C" xml:space="preserve">Reference scan: 1 missing, 2 errors (active scene)</text>
-    <text class="transition4" opacity="0" x="30" y="203" fill="#54483C">Starting a new conversation…</text>
-  </g>
-  <g class="task task5" opacity="0" aria-hidden="true">
-<rect x="28" y="58" width="924" height="43" rx="8" fill="#FFFFFF"/><text class="cmd5" x="48" y="86" fill="#372A22" textLength="470" lengthAdjust="spacingAndGlyphs">Distinguish unavailable and idle compile states</text><text x="32" y="124" fill="#372A22" font-weight="600">Recorded adapter result</text>
-    <text class="row5_0" x="30" y="153" fill="#54483C" xml:space="preserve">No compiler observation: unavailable</text>
-    <text class="row5_1" x="30" y="177" fill="#54483C" xml:space="preserve">Observed idle compiler: idle</text>
-    <text class="transition5" opacity="0" x="30" y="203" fill="#54483C">Starting a new conversation…</text>
-  </g>
+<rect x="1" y="1" width="968" height="264" rx="16" fill="#F8F3ED" stroke="#604336" stroke-opacity=".5"/>
+<path d="M1 43H969" stroke="#604336" stroke-opacity=".35"/>
+<circle cx="25" cy="22" r="5" fill="#9A5A43"/>
+<g font-family="system-ui, sans-serif" font-size="17">
+<text x="43" y="28" fill="#4B382F" font-size="16" font-weight="600">Illustrative Claude Desktop conversation</text>
+<g class="task task1">
+<text x="252" y="73" fill="#604336" font-size="12" font-weight="600">YOU</text>
+<rect x="236" y="83" width="704" height="42" rx="18" fill="#EEDFCC"/>
+<text x="252" y="110" fill="#4B382F">Does an idle compiler mean this editor change is clean?</text>
+<text x="50" y="71" fill="#604336" font-size="12">1/5</text>
+<g class="activity1" opacity="0">
+<circle cx="54" cy="170" r="4" fill="#9A5A43"/>
+<text x="68" y="175" fill="#604336" font-size="15">Reviewing the verification fixture…</text>
+</g>
+<g class="answer1">
+<circle cx="53" cy="167" r="12" fill="#9A5A43"/>
+<path d="M47 167l4 4 7-8" fill="none" stroke="#F8F3ED" stroke-width="2"/>
+<text x="77" y="172" fill="#604336" font-size="12" font-weight="600">OBSERVED RESULT</text>
+<rect x="36" y="184" width="884" height="62" rx="18" fill="#FFFFFF"/>
+<text x="53" y="211" fill="#4B382F">No. The compiler was idle, but the active-scene scan reported one missing</text>
+<text x="53" y="233" fill="#4B382F">reference and two errors.</text>
+</g>
+</g>
+<g class="task task2" opacity="0">
+<text x="252" y="73" fill="#604336" font-size="12" font-weight="600">YOU</text>
+<rect x="236" y="83" width="704" height="42" rx="18" fill="#EEDFCC"/>
+<text x="252" y="110" fill="#4B382F">Can we distinguish an idle compiler from missing evidence?</text>
+<text x="50" y="71" fill="#604336" font-size="12">2/5</text>
+<g class="activity2" opacity="0">
+<circle cx="54" cy="170" r="4" fill="#9A5A43"/>
+<text x="68" y="175" fill="#604336" font-size="15">Comparing compile observations…</text>
+</g>
+<g class="answer2">
+<circle cx="53" cy="167" r="12" fill="#9A5A43"/>
+<path d="M47 167l4 4 7-8" fill="none" stroke="#F8F3ED" stroke-width="2"/>
+<text x="77" y="172" fill="#604336" font-size="12" font-weight="600">OBSERVED RESULT</text>
+<rect x="36" y="184" width="884" height="62" rx="18" fill="#FFFFFF"/>
+<text x="53" y="211" fill="#4B382F">Yes. Missing compiler evidence maps to unavailable. An observed idle compiler</text>
+<text x="53" y="233" fill="#4B382F">maps to idle.</text>
+</g>
+</g>
+<g class="task task3" opacity="0">
+<text x="252" y="73" fill="#604336" font-size="12" font-weight="600">YOU</text>
+<rect x="236" y="83" width="704" height="42" rx="18" fill="#EEDFCC"/>
+<text x="252" y="110" fill="#4B382F">Can this selected-actor scan clear the whole scene?</text>
+<text x="50" y="71" fill="#604336" font-size="12">3/5</text>
+<g class="activity3" opacity="0">
+<circle cx="54" cy="170" r="4" fill="#9A5A43"/>
+<text x="68" y="175" fill="#604336" font-size="15">Checking the scope and completeness…</text>
+</g>
+<g class="answer3">
+<circle cx="53" cy="167" r="12" fill="#9A5A43"/>
+<path d="M47 167l4 4 7-8" fill="none" stroke="#F8F3ED" stroke-width="2"/>
+<text x="77" y="172" fill="#604336" font-size="12" font-weight="600">OBSERVED RESULT</text>
+<rect x="36" y="184" width="884" height="62" rx="18" fill="#FFFFFF"/>
+<text x="53" y="211" fill="#4B382F">No. The scan found no missing references among selected actors, but it was</text>
+<text x="53" y="233" fill="#4B382F">incomplete.</text>
+</g>
+</g>
+<g class="task task4" opacity="0">
+<text x="252" y="73" fill="#604336" font-size="12" font-weight="600">YOU</text>
+<rect x="236" y="83" width="704" height="42" rx="18" fill="#EEDFCC"/>
+<text x="252" y="110" fill="#4B382F">Reject this verification report if its reference counts are invalid.</text>
+<text x="50" y="71" fill="#604336" font-size="12">4/5</text>
+<g class="activity4" opacity="0">
+<circle cx="54" cy="170" r="4" fill="#9A5A43"/>
+<text x="68" y="175" fill="#604336" font-size="15">Validating reference counts…</text>
+</g>
+<g class="answer4">
+<circle cx="53" cy="167" r="12" fill="#9A5A43"/>
+<path d="M47 167l4 4 7-8" fill="none" stroke="#F8F3ED" stroke-width="2"/>
+<text x="77" y="172" fill="#604336" font-size="12" font-weight="600">OBSERVED RESULT</text>
+<rect x="36" y="184" width="884" height="62" rx="18" fill="#FFFFFF"/>
+<text x="53" y="211" fill="#4B382F">Rejected. The count must be an integer between zero and the total reference</text>
+<text x="53" y="233" fill="#4B382F">errors.</text>
+</g>
+</g>
+<g class="task task5" opacity="0">
+<text x="252" y="73" fill="#604336" font-size="12" font-weight="600">YOU</text>
+<rect x="236" y="83" width="704" height="60" rx="18" fill="#EEDFCC"/>
+<text x="252" y="110" fill="#4B382F">What blocks verification when compilation fails but references look</text>
+<text x="252" y="132" fill="#4B382F">clean?</text>
+<text x="50" y="71" fill="#604336" font-size="12">5/5</text>
+<g class="activity5" opacity="0">
+<circle cx="54" cy="170" r="4" fill="#9A5A43"/>
+<text x="68" y="175" fill="#604336" font-size="15">Reviewing both reported signals…</text>
+</g>
+<g class="answer5">
+<circle cx="53" cy="167" r="12" fill="#9A5A43"/>
+<path d="M47 167l4 4 7-8" fill="none" stroke="#F8F3ED" stroke-width="2"/>
+<text x="77" y="172" fill="#604336" font-size="12" font-weight="600">OBSERVED RESULT</text>
+<rect x="36" y="184" width="884" height="62" rx="18" fill="#FFFFFF"/>
+<text x="53" y="211" fill="#4B382F">Compilation failed with two errors, even though the reference scan reported</text>
+<text x="53" y="233" fill="#4B382F">none.</text>
+</g>
+</g>
 </g>
 </svg>

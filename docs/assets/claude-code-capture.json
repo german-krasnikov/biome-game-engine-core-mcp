@@ -1,36 +1,45 @@
 {
   "client": "Claude Code 2.1.337",
-  "transport": "Bash",
   "results": [
     {
-      "task": "Find the combined verification command",
+      "prompt": "Does an idle compiler mean this editor change is clean?",
       "tool": "Bash",
-      "command": "uv run --project ../cocos-source/server --locked --no-dev cocos-mcp describe verify_after_change",
-      "stdout": "verify_after_change() [RO]\nCheck active-scene asset references and Creator’s latest observed compilation status."
+      "command": "uv run --locked python docs/gallery-example.py verify",
+      "stdout": "Compiler: idle\nReference scan: 1 missing, 2 errors (active scene)",
+      "answer": "No. The compiler is idle, but the reference scan of the active scene found 1 missing reference and 2 errors. Fix those before you treat the change as clean.",
+      "concise_outcome": "No. The compiler was idle, but the active-scene scan reported one missing reference and two errors."
     },
     {
-      "task": "Inspect the compilation errors command",
+      "prompt": "Can we distinguish an idle compiler from missing evidence?",
       "tool": "Bash",
-      "command": "uv run --project ../cocos-source/server --locked --no-dev cocos-mcp describe get_compile_errors",
-      "stdout": "get_compile_errors() [RO]\nRead errors reported by the latest Creator script compilation."
+      "command": "uv run --locked python docs/gallery-example.py compile",
+      "stdout": "No compiler observation: unavailable\nObserved idle compiler: idle",
+      "answer": "Yes. The compile step reports them separately: \"No compiler observation: unavailable\" means evidence is missing, and \"Observed idle compiler: idle\" means the compiler was seen and was idle.",
+      "concise_outcome": "Yes. Missing compiler evidence maps to unavailable. An observed idle compiler maps to idle."
     },
     {
-      "task": "Find the reference scan",
+      "prompt": "Can this selected-actor scan clear the whole scene?",
       "tool": "Bash",
-      "command": "uv run --project ../cocos-source/server --locked --no-dev cocos-mcp describe validate_references",
-      "stdout": "validate_references() [RO]\nCheck project asset references in the active scene and count missing references as errors."
+      "command": "uv run --locked python docs/gallery-workflow.py limited",
+      "stdout": "Reference scan: selected actors, 0 missing, incomplete.\nNo whole-scene result was established.",
+      "answer": "No. The selected-actor scan found 0 missing references among the actors it checked, but it was marked incomplete. It did not establish anything about the whole scene, so it can't clear it.",
+      "concise_outcome": "No. The scan found no missing references among selected actors, but it was incomplete."
     },
     {
-      "task": "Validate an editor verification report",
+      "prompt": "Reject this verification report if its reference counts are invalid.",
       "tool": "Bash",
-      "command": "uv run --project ../biome-game-engine-core-mcp --locked python ../biome-game-engine-core-mcp/docs/gallery-example.py verify",
-      "stdout": "Compiler: idle\nReference scan: 1 missing, 2 errors (active scene)"
+      "command": "uv run --locked python docs/gallery-workflow.py invalid",
+      "stdout": "Report rejected: Expected integer counts with 0 <= missing_refs <= errors",
+      "answer": "The verification report was rejected because its reference counts are invalid. The check expects whole-number counts, with missing_refs at least 0 and no greater than errors.",
+      "concise_outcome": "Rejected. The count must be an integer between zero and the total reference errors."
     },
     {
-      "task": "Distinguish unavailable and idle compile states",
+      "prompt": "What blocks verification when compilation fails but references look clean?",
       "tool": "Bash",
-      "command": "uv run --project ../biome-game-engine-core-mcp --locked python ../biome-game-engine-core-mcp/docs/gallery-example.py compile",
-      "stdout": "No compiler observation: unavailable\nObserved idle compiler: idle"
+      "command": "uv run --locked python docs/gallery-workflow.py failed",
+      "stdout": "Compilation: failed (2 errors).\nReference scan errors: 0.",
+      "answer": "The 2 compilation errors block verification. The reference scan found 0 errors, but that doesn't help until compilation succeeds. The output didn't say what the errors were.",
+      "concise_outcome": "Compilation failed with two errors, even though the reference scan reported none."
     }
   ]
 }
