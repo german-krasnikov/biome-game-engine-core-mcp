@@ -50,6 +50,22 @@ Engine adapters depend on `biome-editor-core` at runtime. It installs the pinned
 pip install -e .
 ```
 
+## Engine server registration
+
+Use `biome_editor.engine_profile.create_engine_server` with the generated catalog
+and the selected `compact` profile. Register the engine tools, then call
+`register_engine_surface(server, batch=...)` to publish discovery and the
+native batch skill. Namespace guides and catalog resources use the caller's
+visible tools. The same batch skill can be supplied to the engine CLI.
+
+`biome_editor.plugins.register_domains` publishes trusted generated command
+registrars from a `PluginHost`. Plugin preferences stay scoped to the namespace
+in the editor project's `local/biome-mcp/plugins.sqlite3`.
+
+At the tool boundary, `biome_editor.engine_response.mcp_tool_result(reply)`
+preserves editor text and raises an MCP error on a failed wire response. Use
+`structured=True` for native tree or page responses that return objects.
+
 ## Shared DSL constructs
 
 `dsl/biome.project` pins the local compiler for this construct library. Engine projects render the shared TOOL and CONST templates into their own sources. Use the CLI from a compiler checkout at the pinned revision to check the construct lock, execute the examples, and compare the declarations in `dsl/contracts.biome` against the Python interfaces. The project check writes no generated files.
@@ -64,7 +80,7 @@ node "$CLI" generate --check --project dsl
 ## Tests
 
 ```bash
-uv run pytest tests -q   # 161 tests
+uv run --locked --extra dev pytest tests -q
 ```
 
 ## Related Projects
