@@ -1,37 +1,65 @@
-# biome-game-engine-core-mcp
+# Biome editor contracts
 
-Engine-agnostic ABCs for Biome MCP editor integrations. Shared interface contracts
-implemented by [Unity](https://github.com/german-krasnikov/unity-biome-mcp),
-[Godot](https://github.com/german-krasnikov/biome-godot-mcp), and
-[Unreal](https://github.com/german-krasnikov/biome-unreal-mcp).
+Python contracts for developers who connect game engines to Model Context Protocol (MCP) clients. The package shares scene and editor interfaces, tool registration, and verification rules across adapters. The adapter owns the native editor plugin, transport and executable.
 
-## 25 ABCs
+## Try a verification report
 
-| Interface | Methods | Consumers |
-|---|---|---|
-| `ISceneGraph` | get_tree, find_nodes, create_node, delete_node, instance_scene, open_scene, save_scene | Unity, Godot, UE |
-| `IPropertySystem` | get_properties, set_property | Unity, Godot, UE |
-| `IAssetManager` | list_assets, get_asset_info | Godot, UE |
-| `IConsoleLog` | get_logs, mark, get_since | Unity, Godot, UE |
-| `IViewportCapture` | screenshot, screenshot_game | Unity, Godot, UE |
-| `ICompileSystem` | get_errors, is_compiling, sync | Unity, Godot, UE |
-| `IPlayMode` | enter, exit, is_playing, get_state | Unity, Godot, UE |
-| `ISignalSystem` | list_signals, connect_signal, disconnect_signal, get_connections | Unity, Godot, UE |
-| `INodeOps` | rename, reparent, duplicate, describe, call_method | Unity, Godot, UE |
-| `IFilesystem` | read_file, write_file, list_dir, search_files | Unity, Godot, UE |
-| `IProjectSettings` | get_setting, set_setting | Unity, Godot, UE |
-| `IEditorOps` | undo, get_selection, select_node, describe_class | Unity, Godot, UE |
-| `ITransformSystem` | set_transform, get_spatial_context | Unity, Godot, UE |
-| `IMaterialSystem` | create_material, get_material, set_property, assign, list_properties | Unity, Godot, UE |
-| `IAnimationSystem` | list, get, play, stop, set_property | Unity, Godot, UE |
-| `IVFXSystem` | get, set_property, play, stop | Unity, Godot, UE |
-| `ITimelineSystem` | list_tracks, add_track, set_keyframe, get_keyframes, remove_track, play, stop | Unity, Godot, UE |
-| `IEditorBridge` | connect, disconnect, send, connected, status | UE |
-| `IEditorSettings` | get/set port, security, tool enable/disable, presets | Godot |
-| `IBatchSystem` | execute_batch | Unity, Godot, UE |
-| `IVerifySystem` | validate_references, scan_scene, verify_after_change | Unity, Godot, UE |
-| `ITestingSystem` | run_tests, get_test_run | Unity, Godot, UE |
-| `IPlugin` / `IPluginConfig` / `IPluginHost` | Plugin lifecycle (infrastructure) | — |
+After installation, run this script in the project environment. It checks a report from a sample editor scan and prints the compile state and number of missing references. This example works without opening a game engine.
+
+```python
+from biome_editor.interfaces.verify import verification_compile_state, verification_report
+
+report = verification_report({
+    "compilation": {"state": "idle", "errors": 0},
+    "references": {"errors": 1, "missing_refs": 1, "scope": "scene", "complete": True},
+})
+print(verification_compile_state(report), report["references"]["missing_refs"])
+# idle 1
+```
+
+The example shows why the two observations travel together: the compiler was idle while the scan found a broken reference. An adapter can return its native details alongside these common fields. See the [verification contract](src/biome_editor/interfaces/verify.py) and [fixture checks](src/biome_editor/reference_examples.py).
+
+## Install from source
+
+Use Git, Python 3.11+ and [uv](https://docs.astral.sh/uv/). The distribution name is `biome-editor-core`, and the import is `biome_editor`. Installation resolves a pinned Git revision of the shared [biome-mcp framework](https://github.com/german-krasnikov/biome-mcp).
+
+```sh
+git clone https://github.com/german-krasnikov/biome-game-engine-core-mcp.git
+cd biome-game-engine-core-mcp
+uv sync --locked
+```
+
+Save the snippet as `example.py` and run `uv run --locked python example.py`. If you want to operate an editor, install an engine adapter instead: [Cocos Creator](https://github.com/german-krasnikov/biome-cocos-mcp), [Godot](https://github.com/german-krasnikov/biome-godot-mcp), [libGDX](https://github.com/german-krasnikov/biome-libgdx-mcp), [Unity](https://github.com/german-krasnikov/unity-biome-mcp) or [Unreal](https://github.com/german-krasnikov/biome-unreal-mcp). Each repository documents its supported engine and release status.
+
+## Interfaces for adapter authors
+
+Implement the interfaces for operations your engine supports. The [Python interfaces](src/biome_editor/interfaces) define signatures, and the [shared contract declarations](dsl/contracts.biome) record common behavior. The table groups representative methods for navigation.
+
+| Interface | Methods |
+|---|---|
+| `ISceneGraph` | get_tree, find_nodes, create_node, delete_node, instance_scene, open_scene, save_scene |
+| `IPropertySystem` | get_properties, set_property |
+| `IAssetManager` | list_assets, get_asset_info |
+| `IConsoleLog` | get_logs, mark, get_since |
+| `IViewportCapture` | screenshot, screenshot_game |
+| `ICompileSystem` | get_errors, is_compiling, sync |
+| `IPlayMode` | enter, exit, is_playing, get_state |
+| `ISignalSystem` | list_signals, connect_signal, disconnect_signal, get_connections |
+| `INodeOps` | rename, reparent, duplicate, describe, call_method |
+| `IFilesystem` | read_file, write_file, list_dir, search_files |
+| `IProjectSettings` | get_setting, set_setting |
+| `IEditorOps` | undo, get_selection, select_node, describe_class |
+| `ITransformSystem` | set_transform, get_spatial_context |
+| `IMaterialSystem` | create_material, get_material, set_property, assign, list_properties |
+| `IAnimationSystem` | list, get, play, stop, set_property |
+| `IVFXSystem` | get, set_property, play, stop |
+| `ITimelineSystem` | list_tracks, add_track, set_keyframe, get_keyframes, remove_track, play, stop |
+| `IEditorBridge` | connect, disconnect, send, connected, status |
+| `IEditorSettings` | get/set port, security, tool enable/disable, presets |
+| `IBatchSystem` | execute_batch |
+| `IVerifySystem` | validate_references, scan_scene, verify_after_change |
+| `ITestingSystem` | run_tests, get_test_run |
+| `IPlugin` / `IPluginConfig` / `IPluginHost` | Plugin lifecycle (infrastructure) |
 
 ## Utilities
 
@@ -40,15 +68,6 @@ implemented by [Unity](https://github.com/german-krasnikov/unity-biome-mcp),
 - `status_model.py` — `State`, `SubState`, `StatusColor`, `StatusModel`
 - `sync_protocol.py` — `SyncState`, `SyncStatus`, parse/check helpers
 - `tool_schema.py` — `ToolEffect`, `ArgSchema`, `ToolSchema`
-
-## Install
-
-Engine adapters depend on `biome-editor-core` at runtime. It installs the pinned
-`biome-mcp` framework and its FastMCP runtime.
-
-```bash
-pip install -e .
-```
 
 ## Engine server registration
 
@@ -68,7 +87,7 @@ preserves editor text and raises an MCP error on a failed wire response. Use
 
 ## Shared DSL constructs
 
-`dsl/biome.project` pins the local compiler for this construct library. Engine projects render the shared TOOL and CONST templates into their own sources. Use the CLI from a compiler checkout at the pinned revision to check the construct lock, execute the examples, and compare the declarations in `dsl/contracts.biome` against the Python interfaces. The project check writes no generated files.
+`dsl/biome.project` pins the local compiler for this construct library. Engine projects render the shared TOOL and CONST templates into their own sources. Runtime installation works without the compiler. To change the DSL you need access to the separate biome-dsl repository and a built compiler at the revision pinned in the manifest. Use its CLI to check the construct lock, execute the examples, and compare the declarations in `dsl/contracts.biome` against the Python interfaces. The project check compares the generated artifacts. After an intentional change to the locked constructs, run `node "$CLI" lock update --project dsl` and review the lock diff before repeating the checks.
 
 ### Post-change verification
 
@@ -95,7 +114,6 @@ coverage.
 
 ```sh
 CLI=../biome-dsl/implementations/typescript/packages/biome/src/bin.mjs
-node "$CLI" lock update --project dsl
 node "$CLI" lock check --project dsl
 node "$CLI" generate --check --project dsl
 ```
@@ -106,14 +124,7 @@ node "$CLI" generate --check --project dsl
 uv run --locked --extra dev pytest tests -q
 ```
 
-## Related Projects
-
-- [biome-mcp](https://github.com/german-krasnikov/biome-mcp) — shared MCP/CLI framework
-- [unity-biome-mcp](https://github.com/german-krasnikov/unity-biome-mcp) — Unity (110 tools)
-- [biome-godot-mcp](https://github.com/german-krasnikov/biome-godot-mcp) — Godot (126 tools)
-- [biome-unreal-mcp](https://github.com/german-krasnikov/biome-unreal-mcp) — Unreal (107 tools)
-
-### Public tool names
+## Public tool names
 
 `dsl/public-names.core-data` defines shared capabilities and the cutover of engine-specific public names. Use one verb and an explicit target for each operation. Each engine keeps its argument schema, effect, addressing, and transaction rules. For example, Unreal world transforms and local node transforms have separate names. An engine-specific capability with a different observable result may keep its own name.
 
