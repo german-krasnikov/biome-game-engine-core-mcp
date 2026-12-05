@@ -9,3 +9,4 @@ nav:
   - Overview: index.md
   - Adapters: adapters.md
   - Verification: verification.md
+  - CLI gallery: cli-gallery.md
