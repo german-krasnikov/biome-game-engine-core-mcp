@@ -2,9 +2,9 @@
 
 See how an adapter publishes operations backed by the shared editor contracts. To try the report validation itself, see [the in-process verification example](https://github.com/german-krasnikov/biome-game-engine-core-mcp#try-a-verification-report).
 
-These examples use the **Cocos MCP CLI**, a consumer of the library, because this repository does not ship a standalone CLI. They were recorded on Cocos MCP revision `d8296de` with its locked dependencies. The commands read local discovery data and do not open Creator, query a scene, or execute a tool.
+The first three tasks use the **Cocos MCP CLI**, a consumer of the library, because this repository does not ship a standalone CLI. They were recorded on Cocos MCP revision `d8296de` with its locked dependencies. The commands read local discovery data and do not open Creator, query a scene, or execute a tool.
 
-Use Git, Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Run all the commands below from the adapter checkout.
+Use Git, Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Run the first three commands from the adapter checkout.
 
 ```sh
 git clone https://github.com/german-krasnikov/biome-cocos-mcp.git
@@ -47,25 +47,27 @@ Check project asset references in the active scene and count missing references 
 </details>
 
 
-## 4. Check compilation sync
+The last two tasks use the project library directly. Run them from your checkout of this repository, using the checked-in [example script](gallery-example.py).
 
-Read the timeout and see that sync is a write-classified operation.
+## 4. Validate an editor verification report
+
+From your Biome Editor Contracts checkout, parse a representative native JSON report with the actual validator. An idle compiler does not erase the reference findings.
 
 <details>
 <summary>Command and recorded output</summary>
-<pre><code>uv run --project server --locked --no-dev cocos-mcp describe sync_compilation</code></pre>
-<pre><code>sync_compilation(timeout:float=15.0) [RW]
-Refresh project assets and wait for Creator script compilation to settle.</code></pre>
+<pre><code>uv run --locked python docs/gallery-example.py verify</code></pre>
+<pre><code>Compiler: idle
+Reference scan: 1 missing, 2 errors (active scene)</code></pre>
 </details>
 
 
-## 5. Find scene contract checks
+## 5. Distinguish unavailable and idle compile states
 
-Confirm that project-specific scene assertions take a contract object.
+From your Biome Editor Contracts checkout, project two fixture reports with the same error count but different observation flags. Neither requires launching an editor.
 
 <details>
 <summary>Command and recorded output</summary>
-<pre><code>uv run --project server --locked --no-dev cocos-mcp describe verify_scene_contract</code></pre>
-<pre><code>verify_scene_contract(contract:dict) [RO]
-Evaluate named node assertions against the active scene.</code></pre>
+<pre><code>uv run --locked python docs/gallery-example.py compile</code></pre>
+<pre><code>No compiler observation: unavailable
+Observed idle compiler: idle</code></pre>
 </details>
