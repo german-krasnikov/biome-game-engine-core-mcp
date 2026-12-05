@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="215" viewBox="0 0 980 215" role="img" aria-labelledby="reel-title reel-desc">
+<title id="reel-title">Illustrative Claude Desktop layout · captured CLI results</title>
+<desc id="reel-desc">Five captured results appear in an illustrative UI. This is not a Claude session. The gallery contains full static transcripts.</desc>
+<style>
+    .task1 { animation: task1 22.810s steps(1,end) infinite }
+    @keyframes task1 { 0% { opacity:0 } 1.227532% { opacity:1 } 20.911881%,100% { opacity:0 } }
+    .cmd1 { animation: cmd1 22.810s linear infinite }
+    @keyframes cmd1 { 0% { clip-path:inset(0px 380px 0px 0px) } 1.227532% { clip-path:inset(0px 380px 0px 0px); animation-timing-function:steps(38,end) } 7.891276%,100% { clip-path:inset(0px) } }
+    .row1_0 { animation: row1_0 22.810s steps(1,end) infinite }
+    @keyframes row1_0 { 0% { opacity:0 } 9.031127% { opacity:1 } 20.911881%,100% { opacity:0 } }
+    .row1_1 { animation: row1_1 22.810s steps(1,end) infinite }
+    @keyframes row1_1 { 0% { opacity:0 } 9.732573% { opacity:1 } 20.911881%,100% { opacity:0 } }
+    .transition1 { animation: transition1 22.810s steps(1,end) infinite }
+    @keyframes transition1 { 0% { opacity:0 } 18.851381% { opacity:1 } 20.911881%,100% { opacity:0 } }
+    .task2 { animation: task2 22.810s steps(1,end) infinite }
+    @keyframes task2 { 0% { opacity:0 } 21.613327% { opacity:1 } 39.193336%,100% { opacity:0 } }
+    .cmd2 { animation: cmd2 22.810s linear infinite }
+    @keyframes cmd2 { 0% { clip-path:inset(0px 260px 0px 0px) } 21.613327% { clip-path:inset(0px 260px 0px 0px); animation-timing-function:steps(26,end) } 26.172731%,100% { clip-path:inset(0px) } }
+    .row2_0 { animation: row2_0 22.810s steps(1,end) infinite }
+    @keyframes row2_0 { 0% { opacity:0 } 27.312582% { opacity:1 } 39.193336%,100% { opacity:0 } }
+    .row2_1 { animation: row2_1 22.810s steps(1,end) infinite }
+    @keyframes row2_1 { 0% { opacity:0 } 28.014029% { opacity:1 } 39.193336%,100% { opacity:0 } }
+    .transition2 { animation: transition2 22.810s steps(1,end) infinite }
+    @keyframes transition2 { 0% { opacity:0 } 37.132836% { opacity:1 } 39.193336%,100% { opacity:0 } }
+    .task3 { animation: task3 22.810s steps(1,end) infinite }
+    @keyframes task3 { 0% { opacity:0 } 39.894783% { opacity:1 } 56.948707%,100% { opacity:0 } }
+    .cmd3 { animation: cmd3 22.810s linear infinite }
+    @keyframes cmd3 { 0% { clip-path:inset(0px 230px 0px 0px) } 39.894783% { clip-path:inset(0px 230px 0px 0px); animation-timing-function:steps(23,end) } 43.928102%,100% { clip-path:inset(0px) } }
+    .row3_0 { animation: row3_0 22.810s steps(1,end) infinite }
+    @keyframes row3_0 { 0% { opacity:0 } 45.067953% { opacity:1 } 56.948707%,100% { opacity:0 } }
+    .row3_1 { animation: row3_1 22.810s steps(1,end) infinite }
+    @keyframes row3_1 { 0% { opacity:0 } 45.769399% { opacity:1 } 56.948707%,100% { opacity:0 } }
+    .transition3 { animation: transition3 22.810s steps(1,end) infinite }
+    @keyframes transition3 { 0% { opacity:0 } 54.888207% { opacity:1 } 56.948707%,100% { opacity:0 } }
+    .task4 { animation: task4 22.810s steps(1,end) infinite }
+    @keyframes task4 { 0% { opacity:0 } 57.650153% { opacity:1 } 77.334502%,100% { opacity:0 } }
+    .cmd4 { animation: cmd4 22.810s linear infinite }
+    @keyframes cmd4 { 0% { clip-path:inset(0px 380px 0px 0px) } 57.650153% { clip-path:inset(0px 380px 0px 0px); animation-timing-function:steps(38,end) } 64.313897%,100% { clip-path:inset(0px) } }
+    .row4_0 { animation: row4_0 22.810s steps(1,end) infinite }
+    @keyframes row4_0 { 0% { opacity:0 } 65.453748% { opacity:1 } 77.334502%,100% { opacity:0 } }
+    .row4_1 { animation: row4_1 22.810s steps(1,end) infinite }
+    @keyframes row4_1 { 0% { opacity:0 } 66.155195% { opacity:1 } 77.334502%,100% { opacity:0 } }
+    .transition4 { animation: transition4 22.810s steps(1,end) infinite }
+    @keyframes transition4 { 0% { opacity:0 } 75.274003% { opacity:1 } 77.334502%,100% { opacity:0 } }
+    .task5 { animation: task5 22.810s steps(1,end) infinite }
+    @keyframes task5 { 0% { opacity:0 } 78.035949% { opacity:1 } 99.298553%,100% { opacity:0 } }
+    .cmd5 { animation: cmd5 22.810s linear infinite }
+    @keyframes cmd5 { 0% { clip-path:inset(0px 470px 0px 0px) } 78.035949% { clip-path:inset(0px 470px 0px 0px); animation-timing-function:steps(47,end) } 86.277948%,100% { clip-path:inset(0px) } }
+    .row5_0 { animation: row5_0 22.810s steps(1,end) infinite }
+    @keyframes row5_0 { 0% { opacity:0 } 87.417799% { opacity:1 } 99.298553%,100% { opacity:0 } }
+    .row5_1 { animation: row5_1 22.810s steps(1,end) infinite }
+    @keyframes row5_1 { 0% { opacity:0 } 88.119246% { opacity:1 } 99.298553%,100% { opacity:0 } }
+    .transition5 { animation: transition5 22.810s steps(1,end) infinite }
+    @keyframes transition5 { 0% { opacity:0 } 97.238053% { opacity:1 } 99.298553%,100% { opacity:0 } }
+.clean { opacity:0 }
+@media (prefers-reduced-motion: reduce) {
+  svg * { animation:none !important }
+  .task:not(.task1), .clearprompt1, .transition1 { opacity:0 }
+  .task1 { opacity:1 }
+}
+</style>
+<rect x="1" y="1" width="978" height="213" rx="14" fill="#F5F2ED" stroke="#54483C"/>
+<path d="M1 43H979" stroke="#54483C" stroke-opacity=".35"/>
+<circle cx="27" cy="23" r="5" fill="#B96F51"/>
+<text x="42" y="29" fill="#372A22" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Illustrative Claude Desktop layout · captured CLI results</text>
+<g font-family="Menlo, Consolas, monospace" font-size="16">
+  <g class="task task1" aria-hidden="true">
+<rect x="28" y="58" width="924" height="43" rx="8" fill="#FFFFFF"/><text class="cmd1" x="48" y="86" fill="#372A22" textLength="380" lengthAdjust="spacingAndGlyphs">Find the combined verification command</text><text x="32" y="124" fill="#372A22" font-weight="600">Recorded adapter result</text>
+    <text class="row1_0" x="30" y="153" fill="#54483C" xml:space="preserve">verify_after_change() [RO]</text>
+    <text class="row1_1" x="30" y="177" fill="#54483C" xml:space="preserve">Check active-scene asset references and Creator’s latest observed compilation status.</text>
+    <text class="transition1" opacity="0" x="30" y="203" fill="#54483C">Starting a new conversation…</text>
+  </g>
+  <g class="task task2" opacity="0" aria-hidden="true">
+<rect x="28" y="58" width="924" height="43" rx="8" fill="#FFFFFF"/><text class="cmd2" x="48" y="86" fill="#372A22" textLength="260" lengthAdjust="spacingAndGlyphs">Inspect compilation errors</text><text x="32" y="124" fill="#372A22" font-weight="600">Recorded adapter result</text>
+    <text class="row2_0" x="30" y="153" fill="#54483C" xml:space="preserve">get_compile_errors() [RO]</text>
+    <text class="row2_1" x="30" y="177" fill="#54483C" xml:space="preserve">Read errors reported by the latest Creator script compilation.</text>
+    <text class="transition2" opacity="0" x="30" y="203" fill="#54483C">Starting a new conversation…</text>
+  </g>
+  <g class="task task3" opacity="0" aria-hidden="true">
+<rect x="28" y="58" width="924" height="43" rx="8" fill="#FFFFFF"/><text class="cmd3" x="48" y="86" fill="#372A22" textLength="230" lengthAdjust="spacingAndGlyphs">Find the reference scan</text><text x="32" y="124" fill="#372A22" font-weight="600">Recorded adapter result</text>
+    <text class="row3_0" x="30" y="153" fill="#54483C" xml:space="preserve">validate_references() [RO]</text>
+    <text class="row3_1" x="30" y="177" fill="#54483C" xml:space="preserve">Check project asset references in the active scene and count missing references as errors.</text>
+    <text class="transition3" opacity="0" x="30" y="203" fill="#54483C">Starting a new conversation…</text>
+  </g>
+  <g class="task task4" opacity="0" aria-hidden="true">
+<rect x="28" y="58" width="924" height="43" rx="8" fill="#FFFFFF"/><text class="cmd4" x="48" y="86" fill="#372A22" textLength="380" lengthAdjust="spacingAndGlyphs">Validate an editor verification report</text><text x="32" y="124" fill="#372A22" font-weight="600">Recorded adapter result</text>
+    <text class="row4_0" x="30" y="153" fill="#54483C" xml:space="preserve">Compiler: idle</text>
+    <text class="row4_1" x="30" y="177" fill="#54483C" xml:space="preserve">Reference scan: 1 missing, 2 errors (active scene)</text>
+    <text class="transition4" opacity="0" x="30" y="203" fill="#54483C">Starting a new conversation…</text>
+  </g>
+  <g class="task task5" opacity="0" aria-hidden="true">
+<rect x="28" y="58" width="924" height="43" rx="8" fill="#FFFFFF"/><text class="cmd5" x="48" y="86" fill="#372A22" textLength="470" lengthAdjust="spacingAndGlyphs">Distinguish unavailable and idle compile states</text><text x="32" y="124" fill="#372A22" font-weight="600">Recorded adapter result</text>
+    <text class="row5_0" x="30" y="153" fill="#54483C" xml:space="preserve">No compiler observation: unavailable</text>
+    <text class="row5_1" x="30" y="177" fill="#54483C" xml:space="preserve">Observed idle compiler: idle</text>
+    <text class="transition5" opacity="0" x="30" y="203" fill="#54483C">Starting a new conversation…</text>
+  </g>
+</g>
+</svg>

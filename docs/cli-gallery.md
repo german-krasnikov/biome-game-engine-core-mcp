@@ -1,0 +1,73 @@
+# Five terminal tasks
+
+See how an adapter publishes operations backed by the shared editor contracts. To try the report validation itself, see [the in-process verification example](https://github.com/german-krasnikov/biome-game-engine-core-mcp#try-a-verification-report).
+
+The first three tasks use the **Cocos MCP CLI**, a consumer of the library, because this repository does not ship a standalone CLI. They were recorded on Cocos MCP revision `d8296de` with its locked dependencies. The commands read local discovery data and do not open Creator, query a scene, or execute a tool.
+
+Use Git, Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Run the first three commands from the adapter checkout.
+
+```sh
+git clone https://github.com/german-krasnikov/biome-cocos-mcp.git
+cd biome-cocos-mcp
+```
+
+## 1. Find the combined verification command
+
+Identify the operation that pairs reference and compile observations.
+
+<details>
+<summary>Command and recorded output</summary>
+<pre><code>uv run --project server --locked --no-dev cocos-mcp describe verify_after_change</code></pre>
+<pre><code>verify_after_change() [RO]
+Check active-scene asset references and Creator’s latest observed compilation status.</code></pre>
+</details>
+
+
+## 2. Inspect compilation errors
+
+Distinguish a read of the latest errors from a request to refresh assets.
+
+<details>
+<summary>Command and recorded output</summary>
+<pre><code>uv run --project server --locked --no-dev cocos-mcp describe get_compile_errors</code></pre>
+<pre><code>get_compile_errors() [RO]
+Read errors reported by the latest Creator script compilation.</code></pre>
+</details>
+
+
+## 3. Find the reference scan
+
+Confirm which scope the adapter declares and how it treats missing references.
+
+<details>
+<summary>Command and recorded output</summary>
+<pre><code>uv run --project server --locked --no-dev cocos-mcp describe validate_references</code></pre>
+<pre><code>validate_references() [RO]
+Check project asset references in the active scene and count missing references as errors.</code></pre>
+</details>
+
+
+The last two tasks use the project library directly. Run them from your checkout of this repository, using the checked-in [example script](gallery-example.py).
+
+## 4. Validate an editor verification report
+
+From your Biome Editor Contracts checkout, parse a representative native JSON report with the actual validator. An idle compiler does not erase the reference findings.
+
+<details>
+<summary>Command and recorded output</summary>
+<pre><code>uv run --locked python docs/gallery-example.py verify</code></pre>
+<pre><code>Compiler: idle
+Reference scan: 1 missing, 2 errors (active scene)</code></pre>
+</details>
+
+
+## 5. Distinguish unavailable and idle compile states
+
+From your Biome Editor Contracts checkout, project two fixture reports with the same error count but different observation flags. Neither requires launching an editor.
+
+<details>
+<summary>Command and recorded output</summary>
+<pre><code>uv run --locked python docs/gallery-example.py compile</code></pre>
+<pre><code>No compiler observation: unavailable
+Observed idle compiler: idle</code></pre>
+</details>

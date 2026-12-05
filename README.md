@@ -4,9 +4,57 @@
 
 Python contracts for developers who connect game engines to Model Context Protocol (MCP) clients. The package shares scene and editor interfaces, tool registration, and verification rules across adapters. The adapter owns the native editor plugin, transport and executable.
 
+## First result from a terminal
+
+The contracts package does not install a standalone CLI. [Cocos MCP](https://github.com/german-krasnikov/biome-cocos-mcp) consumes these contracts and ships its own CLI. With Git, Python 3.11 or later and [uv](https://docs.astral.sh/uv/), inspect its verification command.
+
+<details>
+<summary>Get the Cocos adapter</summary>
+
+```sh
+git clone https://github.com/german-krasnikov/biome-cocos-mcp.git
+cd biome-cocos-mcp
+```
+
+</details>
+
+From the Cocos adapter checkout:
+
+```sh
+uv run --project server --locked --no-dev cocos-mcp describe verify_after_change
+```
+
+```text
+verify_after_change() [RO]
+Check active-scene asset references and Creator’s latest observed compilation status.
+```
+
+<details>
+<summary>Watch the looping terminal demo</summary>
+
+![Looping terminal reel of five recorded CLI tasks. Static transcripts are linked below.](docs/assets/readme-cli.svg)
+
+</details>
+
+[See five recorded CLI tasks](docs/cli-gallery.md).
+
+<details>
+<summary>View the illustrative Claude Desktop-style demo</summary>
+
+This illustrative Claude Desktop-style view replays the same terminal results. It is not a recording of a Claude conversation or MCP calls. To reproduce it, run the gallery commands through an independently configured terminal connector, or run them in your terminal and paste the results into Claude.
+
+![Illustrative Claude Desktop-style reel of the five captured command results.](docs/assets/readme-mcp.svg)
+
+</details>
+
+The read-only marker and description come from the adapter's catalog. The command above does not connect to Creator or run verification. The Python example below shows what an adapter can report after an actual check.
+
 ## Try a verification report
 
 After installation, run this script in the project environment. It checks a report from a sample editor scan and prints the compile state and number of missing references. This example works without opening a game engine.
+
+<details>
+<summary>View the in-process Python example</summary>
 
 ```python
 from biome_editor.interfaces.verify import verification_compile_state, verification_report
@@ -18,6 +66,8 @@ report = verification_report({
 print(verification_compile_state(report), report["references"]["missing_refs"])
 # idle 1
 ```
+
+</details>
 
 The example shows why the two observations travel together: the compiler was idle while the scan found a broken reference. An adapter can return its native details alongside these common fields. See the [verification contract](src/biome_editor/interfaces/verify.py) and [fixture checks](src/biome_editor/reference_examples.py).
 
