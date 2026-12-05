@@ -1,5 +1,7 @@
 # Biome editor contracts
 
+[Documentation](https://german-krasnikov.github.io/biome-game-engine-core-mcp/)
+
 Python contracts for developers who connect game engines to Model Context Protocol (MCP) clients. The package shares scene and editor interfaces, tool registration, and verification rules across adapters. The adapter owns the native editor plugin, transport and executable.
 
 ## Try a verification report

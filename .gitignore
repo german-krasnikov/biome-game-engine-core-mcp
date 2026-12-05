@@ -25,3 +25,6 @@ GEMINI.md
 **/.vscode/mcp.json
 .cursorrules
 .windsurfrules
+
+# Local documentation build
+/site/
