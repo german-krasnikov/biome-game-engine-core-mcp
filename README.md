@@ -89,3 +89,9 @@ uv run --locked --extra dev pytest tests -q
 - [unity-biome-mcp](https://github.com/german-krasnikov/unity-biome-mcp) — Unity (110 tools)
 - [biome-godot-mcp](https://github.com/german-krasnikov/biome-godot-mcp) — Godot (126 tools)
 - [biome-unreal-mcp](https://github.com/german-krasnikov/biome-unreal-mcp) — Unreal (107 tools)
+
+### Public tool names
+
+`dsl/public-names.core-data` defines shared capabilities and the cutover of engine-specific public names. Use one verb and an explicit target for each operation. Each engine keeps its argument schema, effect, addressing, and transaction rules. For example, Unreal world transforms and local node transforms have separate names. An engine-specific capability with a different observable result may keep its own name.
+
+Each product checks its full generated declarations with `biome_editor.public_names.validate_public_catalog(engine, names)`. The contract accepts additional product-specific tools and rejects missing capabilities, duplicate entries and retired names. Validate user-supplied batch commands at the public boundary before translating names to any private transport commands. Runtime permissions and client profiles still control which declared tools a caller sees.

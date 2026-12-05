@@ -1,0 +1,131 @@
+# Engine keys identify supported capabilities. A value of true means the public name already matches.
+# Other values are retired public names, retained only for catalog conformance and stored preferences.
+OP {id: add_component cocos: true unreal: true}
+OP {id: add_track cocos: true libgdx: true godot: add_timeline_track unreal: true}
+OP {id: apply_mcp_tool_preset cocos: true libgdx: true}
+OP {id: apply_template godot: true unity: true}
+OP {id: assign_material cocos: true libgdx: true godot: true unreal: true}
+OP {id: call_method cocos: true libgdx: true godot: true}
+OP {id: capture_scene_snapshot cocos: true libgdx: true}
+OP {id: clear_selection cocos: true libgdx: true}
+OP {id: compile_preflight unreal: true unity: true}
+OP {id: connect_signal cocos: true libgdx: true godot: wire_signal}
+OP {id: console_clear godot: true unreal: true}
+OP {id: create_material cocos: true libgdx: true godot: true unreal: true}
+OP {id: create_node cocos: true libgdx: true godot: true unreal: create_actor unity: create_object}
+OP {id: delete_asset cocos: true unreal: true}
+OP {id: delete_node cocos: true libgdx: true godot: true unreal: delete_actor unity: delete_object}
+OP {id: describe_class cocos: true libgdx: true godot: true unreal: true}
+OP {id: describe_node cocos: true libgdx: true godot: true unreal: describe_actor unity: get_object_detail}
+OP {id: describe_tool cocos: true libgdx: true}
+OP {id: diff_scene_snapshot cocos: true libgdx: true}
+OP {id: disconnect_signal cocos: true libgdx: true godot: true}
+OP {id: doctor unreal: true unity: true}
+OP {id: duplicate_node cocos: true libgdx: true godot: true unreal: duplicate_actor}
+OP {id: enter_play_mode cocos: true libgdx: play_enter godot: play_scene unreal: start_pie}
+OP {id: execute_batch cocos: true libgdx: true godot: godot_batch unreal: batch unity: batch}
+OP {id: execute_batch_atomic godot: batch_execute_atomic}
+OP {id: exit_play_mode cocos: true libgdx: play_exit godot: stop_scene unreal: stop_pie}
+OP {id: find_nodes cocos: true libgdx: true godot: true unreal: find_actors unity: find_objects}
+OP {id: fingerprint godot: true unreal: true unity: true}
+OP {id: get_animation cocos: true libgdx: true godot: true unreal: get_anim}
+OP {id: get_asset_info cocos: true libgdx: true godot: true unreal: true}
+OP {id: get_capabilities cocos: true libgdx: true unreal: true unity: true}
+OP {id: get_compile_errors cocos: true libgdx: compile_errors unity: true}
+OP {id: get_component cocos: true unreal: true unity: true}
+OP {id: get_connections cocos: true libgdx: true godot: get_signal_connections}
+OP {id: get_console_logs cocos: true libgdx: get_logs godot: get_console unreal: get_log unity: get_console}
+OP {id: get_console_logs_since cocos: true libgdx: get_logs_since godot: get_console_since unreal: get_console_since unity: get_console_since}
+OP {id: get_editor_mode godot: true unreal: true}
+OP {id: get_editor_status cocos: true libgdx: true}
+OP {id: get_effort godot: true unreal: true}
+OP {id: get_keyframes cocos: true libgdx: true godot: get_timeline_keys unreal: get_keys}
+OP {id: get_local_transform cocos: true libgdx: true}
+OP {id: get_material cocos: true libgdx: true godot: true unreal: true}
+OP {id: get_mcp_catalog_categories cocos: true libgdx: true}
+OP {id: get_mcp_port cocos: true libgdx: true}
+OP {id: get_mcp_security_level cocos: true libgdx: true}
+OP {id: get_mcp_tool_names cocos: true libgdx: true}
+OP {id: get_node_ancestors cocos: true libgdx: true}
+OP {id: get_node_children cocos: true libgdx: true godot: true}
+OP {id: get_node_descendants cocos: true libgdx: true}
+OP {id: get_node_path cocos: true libgdx: true}
+OP {id: get_node_properties cocos: true libgdx: true godot: true unreal: get_actor_properties}
+OP {id: get_node_property cocos: true libgdx: true}
+OP {id: get_particle_system cocos: true libgdx: true godot: get_vfx unreal: get_niagara}
+OP {id: get_play_state cocos: true libgdx: true godot: true unreal: true}
+OP {id: get_project_path godot: true unreal: true}
+OP {id: get_project_setting cocos: true libgdx: true godot: true unreal: true}
+OP {id: get_scene_fingerprint cocos: true libgdx: true}
+OP {id: get_scene_statistics cocos: true libgdx: true}
+OP {id: get_scene_tree cocos: true libgdx: true godot: true unreal: true unity: get_hierarchy}
+OP {id: get_selection cocos: true libgdx: true godot: true unreal: true unity: true}
+OP {id: get_spatial_context cocos: true libgdx: true godot: true unreal: true unity: true}
+OP {id: get_test_run cocos: true libgdx: true godot: true unreal: true unity: true}
+OP {id: get_world_transform cocos: true libgdx: true unreal: get_transform}
+OP {id: import_asset godot: true unreal: true}
+OP {id: inspect godot: true unreal: true unity: true}
+OP {id: instance_scene cocos: true libgdx: true godot: true}
+OP {id: is_compiling cocos: true libgdx: compile_status godot: true}
+OP {id: is_mcp_tool_enabled cocos: true libgdx: true}
+OP {id: is_playing cocos: true libgdx: true unreal: true}
+OP {id: list_animations cocos: true libgdx: true godot: true unreal: list_anims}
+OP {id: list_assets cocos: true libgdx: true godot: true unreal: true}
+OP {id: list_components cocos: true unreal: true unity: get_components_list}
+OP {id: list_dir cocos: true libgdx: true godot: true unreal: true}
+OP {id: list_material_properties cocos: true libgdx: true godot: true unreal: list_material_params}
+OP {id: list_scene_test_runs cocos: true libgdx: true}
+OP {id: list_signals cocos: true libgdx: true godot: true}
+OP {id: list_tracks cocos: true libgdx: true godot: list_timeline_tracks}
+OP {id: mark_console cocos: true libgdx: mark_logs godot: console_mark unreal: console_mark unity: console_mark}
+OP {id: open_scene cocos: true libgdx: true godot: true}
+OP {id: pause_play_mode cocos: true libgdx: play_pause}
+OP {id: play_animation cocos: true libgdx: true godot: true unreal: play_anim}
+OP {id: play_particles cocos: true libgdx: true godot: play_vfx unreal: play_niagara}
+OP {id: play_timeline cocos: true libgdx: true godot: true unreal: play_sequence}
+OP {id: read_file cocos: true libgdx: true godot: true unreal: true}
+OP {id: redo cocos: true libgdx: true}
+OP {id: remove_component cocos: true unreal: true}
+OP {id: remove_track cocos: true libgdx: true unreal: true}
+OP {id: rename_node cocos: true libgdx: true godot: true unreal: rename_actor unity: rename_object}
+OP {id: reparent_node cocos: true libgdx: true godot: true unreal: reparent_actor unity: set_parent}
+OP {id: reset_node_transform cocos: true libgdx: true}
+OP {id: resolve_node_path cocos: true libgdx: true}
+OP {id: restart_particles godot: particle_system}
+OP {id: run_playtest godot: true unity: true}
+OP {id: run_tests cocos: true libgdx: true godot: true unreal: true unity: true}
+OP {id: run_tests_wait godot: true unreal: true unity: true}
+OP {id: save_scene cocos: true libgdx: true godot: true}
+OP {id: scan_scene cocos: true libgdx: true godot: true unreal: true unity: true}
+OP {id: scene_diff godot: true unreal: true unity: true}
+OP {id: screenshot cocos: true libgdx: true unreal: true unity: true}
+OP {id: screenshot_game cocos: true libgdx: true godot: true unreal: true}
+OP {id: search_files cocos: true libgdx: true godot: true unreal: true}
+OP {id: select_node cocos: true libgdx: true godot: true unreal: select_actor}
+OP {id: set_active godot: true unity: true}
+OP {id: set_animation_property cocos: true libgdx: true unreal: set_anim_property}
+OP {id: set_component_property cocos: true unreal: true unity: set_property}
+OP {id: set_effort godot: true unreal: true}
+OP {id: set_keyframe cocos: true libgdx: true godot: set_timeline_key unreal: set_key}
+OP {id: set_material_property cocos: true libgdx: true godot: true unreal: set_material_param}
+OP {id: set_mcp_port cocos: true libgdx: true}
+OP {id: set_mcp_security_level cocos: true libgdx: true}
+OP {id: set_mcp_tool_enabled cocos: true libgdx: true}
+OP {id: set_node_property cocos: true libgdx: true godot: set_property unreal: set_actor_property}
+OP {id: set_particle_property cocos: true libgdx: true godot: set_vfx unreal: set_niagara_param}
+OP {id: set_project_setting cocos: true libgdx: true godot: true unreal: true}
+OP {id: set_transform cocos: true libgdx: true godot: move_node_transform}
+OP {id: set_world_transform libgdx: true unreal: set_transform}
+OP {id: stop_animation cocos: true libgdx: true godot: true unreal: stop_anim}
+OP {id: stop_particles cocos: true libgdx: true godot: stop_vfx unreal: stop_niagara}
+OP {id: stop_timeline cocos: true libgdx: true godot: true unreal: stop_sequence}
+OP {id: sync_compilation cocos: sync_cocos libgdx: compile_sync godot: sync_godot unreal: sync_ue unity: sync_unity}
+OP {id: transform_point_to_local cocos: true libgdx: true}
+OP {id: transform_point_to_world cocos: true libgdx: true}
+OP {id: undo cocos: true libgdx: true godot: undo_last unreal: undo_last unity: undo_last}
+OP {id: validate_references cocos: true libgdx: true godot: true unreal: true unity: true}
+OP {id: verify_after_change cocos: true libgdx: true godot: true unreal: true unity: true}
+OP {id: verify_node_exists cocos: true libgdx: true}
+OP {id: verify_scene_contract cocos: true libgdx: true}
+OP {id: wait_until godot: true unity: true}
+OP {id: write_file cocos: true libgdx: true unreal: true}
