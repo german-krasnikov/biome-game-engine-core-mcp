@@ -19,6 +19,8 @@ verify_after_change() [RO]
 Check active-scene asset references and Creator’s latest observed compilation status.
 ```
 
+![Cocos MCP consumes the editor contracts. The offline output describes verify_after_change and marks it read-only. The README provides a copyable transcript.](docs/assets/readme-cli.svg)
+
 The read-only marker and description come from the adapter's catalog. The command above does not connect to Creator or run verification. The Python example below shows what an adapter can report after an actual check.
 
 ## Try a verification report

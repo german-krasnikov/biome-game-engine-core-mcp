@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="161" viewBox="0 0 940 161" role="img" aria-labelledby="cli-title cli-desc">
+  <title id="cli-title">Cocos MCP CLI · offline verification tool description</title>
+  <desc id="cli-desc">Cocos MCP consumes the editor contracts. The offline output describes verify_after_change and marks it read-only. The README provides a copyable transcript.</desc>
+  <style>
+    .cmd { animation: type 3.280s steps(80, end) .35s both }
+    .result { animation: reveal .08s linear var(--reveal) both }
+    @keyframes type { from { clip-path: inset(0px 800px 0px 0px) } to { clip-path: inset(0px 0px 0px 0px) } }
+    @keyframes reveal { from { opacity: 0 } to { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { .cmd, .result { animation: none } }
+  </style>
+  <rect x="1" y="1" width="938" height="159" rx="14" fill="#141B28" stroke="#52617A" stroke-width="2"/>
+  <path d="M1 43H939" stroke="#52617A"/>
+  <circle cx="29" cy="23" r="5" fill="#7DE4B3"/>
+  <text x="44" y="29" fill="#E8EFFA" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Cocos MCP CLI · offline verification tool description</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="16">
+    <text x="30" y="74" fill="#7DE4B3">$</text>
+    <text class="cmd" x="50" y="74" fill="#E8EFFA" textLength="800" lengthAdjust="spacingAndGlyphs" xml:space="preserve">uv run --project server --locked --no-dev cocos-mcp describe verify_after_change</text>
+    <text class="result" style="--reveal:3.93s" x="30" y="106" fill="#C5D4EA" xml:space="preserve">verify_after_change() [RO]</text>
+    <text class="result" style="--reveal:4.09s" x="30" y="131" fill="#C5D4EA" xml:space="preserve">Check active-scene asset references and Creator’s latest observed compilation status.</text>
+  </g>
+</svg>
