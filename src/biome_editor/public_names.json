@@ -113,8 +113,13 @@
   },
   "construct3": {
     "find_nodes": null,
+    "get_event_sheet": null,
+    "get_family": null,
+    "get_layout": null,
     "get_node_components": null,
     "get_node_property": null,
+    "get_object_type": null,
+    "get_project": null,
     "get_scene_tree": null,
     "set_node_property": null
   },
