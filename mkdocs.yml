@@ -10,3 +10,4 @@ nav:
   - Adapters: adapters.md
   - Verification: verification.md
   - CLI gallery: cli-gallery.md
+  - Claude Code captures: claude-code.md

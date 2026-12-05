@@ -1,0 +1,36 @@
+{
+  "client": "Claude Code 2.1.337",
+  "transport": "Bash",
+  "results": [
+    {
+      "task": "Find the combined verification command",
+      "tool": "Bash",
+      "command": "uv run --project ../cocos-source/server --locked --no-dev cocos-mcp describe verify_after_change",
+      "stdout": "verify_after_change() [RO]\nCheck active-scene asset references and Creator’s latest observed compilation status."
+    },
+    {
+      "task": "Inspect the compilation errors command",
+      "tool": "Bash",
+      "command": "uv run --project ../cocos-source/server --locked --no-dev cocos-mcp describe get_compile_errors",
+      "stdout": "get_compile_errors() [RO]\nRead errors reported by the latest Creator script compilation."
+    },
+    {
+      "task": "Find the reference scan",
+      "tool": "Bash",
+      "command": "uv run --project ../cocos-source/server --locked --no-dev cocos-mcp describe validate_references",
+      "stdout": "validate_references() [RO]\nCheck project asset references in the active scene and count missing references as errors."
+    },
+    {
+      "task": "Validate an editor verification report",
+      "tool": "Bash",
+      "command": "uv run --project ../biome-game-engine-core-mcp --locked python ../biome-game-engine-core-mcp/docs/gallery-example.py verify",
+      "stdout": "Compiler: idle\nReference scan: 1 missing, 2 errors (active scene)"
+    },
+    {
+      "task": "Distinguish unavailable and idle compile states",
+      "tool": "Bash",
+      "command": "uv run --project ../biome-game-engine-core-mcp --locked python ../biome-game-engine-core-mcp/docs/gallery-example.py compile",
+      "stdout": "No compiler observation: unavailable\nObserved idle compiler: idle"
+    }
+  ]
+}
