@@ -22,6 +22,8 @@ Use Git, Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Run the firs
 cd biome-cocos-mcp</code></pre>
 </details>
 
+The contracts package does not install an executable, and the Cocos MCP adapter at the recorded revision does not expose a `shell` subcommand. Use the one-shot adapter commands below.
+
 ## 1. Find the combined verification command
 
 Identify the operation that pairs reference and compile observations.
