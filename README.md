@@ -1,20 +1,18 @@
 # Biome editor contracts
 
-[Documentation](https://german-krasnikov.github.io/biome-game-engine-core-mcp/)
-
-Python contracts for developers who connect game engines to Model Context Protocol (MCP) clients. The package shares scene and editor interfaces, tool registration, and verification rules across adapters. The adapter owns the native editor plugin, transport and executable.
+Use shared Python contracts to connect game engines to Model Context Protocol (MCP) clients.
 
 ## Terminal demo
 
+The terminal examples use the Cocos MCP adapter’s CLI and call the shared verification library directly.
+
 ![Animated terminal showing the commands and recorded output for five tasks.](docs/assets/readme-cli.svg)
 
-The reel shows five recorded tasks. [Read the copyable commands and results](docs/cli-gallery.md).
-
-## Claude Desktop-style replay
+**Claude Desktop-style replay** · An illustration using the same recorded terminal results, not a live Claude conversation or MCP session.
 
 ![Illustrative Claude Desktop-style replay of the same five recorded terminal results.](docs/assets/readme-mcp.svg)
 
-This is an illustrative replay of terminal results, not a recording of a Claude conversation or MCP calls.
+[Read the copyable commands and results](docs/cli-gallery.md) · [Documentation](https://german-krasnikov.github.io/biome-game-engine-core-mcp/)
 
 <details>
 <summary>How to reproduce the replay</summary>
@@ -24,6 +22,8 @@ Run the gallery commands through an independently configured terminal connector,
 </details>
 
 ## First result from a terminal
+
+The package shares scene and editor interfaces, tool registration, and verification rules across adapters. The adapter owns the native editor plugin, transport, and executable.
 
 The contracts package does not install a standalone CLI. [Cocos MCP](https://github.com/german-krasnikov/biome-cocos-mcp) consumes these contracts and ships its own CLI. With Git, Python 3.11 or later and [uv](https://docs.astral.sh/uv/), inspect its verification command.
 
