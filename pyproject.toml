@@ -3,6 +3,8 @@ name = "biome-editor-core"
 version = "0.1.0"
 description = "Engine-agnostic ABCs for Biome MCP editor integrations"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "biome-mcp @ git+https://github.com/german-krasnikov/biome-mcp.git@8bfba788e90ed666bc4f1562d25bc38eefd4f33f",
 ]
@@ -11,7 +13,7 @@ dependencies = [
 dev = ["biome-mcp[code-mode]", "pytest>=7.0", "pytest-asyncio>=0.23.0"]
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [tool.hatch.metadata]
