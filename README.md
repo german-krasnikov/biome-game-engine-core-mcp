@@ -4,6 +4,25 @@
 
 Python contracts for developers who connect game engines to Model Context Protocol (MCP) clients. The package shares scene and editor interfaces, tool registration, and verification rules across adapters. The adapter owns the native editor plugin, transport and executable.
 
+## Terminal demo
+
+![Animated terminal showing the commands and recorded output for five tasks.](docs/assets/readme-cli.svg)
+
+The reel shows five recorded tasks. [Read the copyable commands and results](docs/cli-gallery.md).
+
+## Claude Desktop-style replay
+
+![Illustrative Claude Desktop-style replay of the same five recorded terminal results.](docs/assets/readme-mcp.svg)
+
+This is an illustrative replay of terminal results, not a recording of a Claude conversation or MCP calls.
+
+<details>
+<summary>How to reproduce the replay</summary>
+
+Run the gallery commands through an independently configured terminal connector, or run them in your terminal and paste the results into Claude.
+
+</details>
+
 ## First result from a terminal
 
 The contracts package does not install a standalone CLI. [Cocos MCP](https://github.com/german-krasnikov/biome-cocos-mcp) consumes these contracts and ships its own CLI. With Git, Python 3.11 or later and [uv](https://docs.astral.sh/uv/), inspect its verification command.
@@ -28,24 +47,6 @@ uv run --project server --locked --no-dev cocos-mcp describe verify_after_change
 verify_after_change() [RO]
 Check active-scene asset references and Creator’s latest observed compilation status.
 ```
-
-<details>
-<summary>Watch the looping terminal demo</summary>
-
-![Looping terminal reel of five recorded CLI tasks. Static transcripts are linked below.](docs/assets/readme-cli.svg)
-
-</details>
-
-[See five recorded CLI tasks](docs/cli-gallery.md).
-
-<details>
-<summary>View the illustrative Claude Desktop-style demo</summary>
-
-This illustrative Claude Desktop-style view replays the same terminal results. It is not a recording of a Claude conversation or MCP calls. To reproduce it, run the gallery commands through an independently configured terminal connector, or run them in your terminal and paste the results into Claude.
-
-![Illustrative Claude Desktop-style reel of the five captured command results.](docs/assets/readme-mcp.svg)
-
-</details>
 
 The read-only marker and description come from the adapter's catalog. The command above does not connect to Creator or run verification. The Python example below shows what an adapter can report after an actual check.
 
