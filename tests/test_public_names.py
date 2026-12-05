@@ -9,6 +9,7 @@ def test_engine_catalog_has_one_public_spelling_per_capability():
     assert names["execute_batch"] == "batch"
     assert names["set_world_transform"] == "set_transform"
     validate_public_catalog("unreal", [*names, "engine_specialist_tool"])
+    validate_public_catalog("unreal", {name: {"effect": "RO"} for name in names})
     with pytest.raises(ValueError, match="retired.*get_niagara"):
         validate_public_catalog("unreal", [*names, "get_niagara"])
     with pytest.raises(ValueError, match="missing.*get_particle_system"):

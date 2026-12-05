@@ -91,3 +91,9 @@ def read_tool_catalog(path: Path | str, no_default: object) -> list[dict]:
                 except (SyntaxError, ValueError):
                     pass  # A symbolic default is a string.
     return tools
+
+def retired_public_names(engine: str) -> dict[str, str]:
+    """Export the stored-setting key migration for a native engine build."""
+    data = Path(__file__).resolve().parents[1] / "src/biome_editor/public_names.json"
+    vocabulary = json.loads(data.read_text(encoding="utf-8"))[engine]
+    return {previous: canonical for canonical, previous in vocabulary.items() if previous is not None}

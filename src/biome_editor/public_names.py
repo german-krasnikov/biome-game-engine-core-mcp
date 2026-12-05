@@ -18,7 +18,7 @@ def public_vocabulary(engine: str) -> dict[str, str | None]:
 def validate_public_catalog(engine: str, names: Iterable[str]) -> None:
     """Check full product declarations. Restricted client views may expose a subset."""
     canonical = public_vocabulary(engine)
-    declared = Counter(names)
+    declared = Counter(iter(names))
     issues = {
         "duplicate": [name for name, count in declared.items() if count > 1],
         "retired": declared.keys() & {old for old in canonical.values() if old},
