@@ -111,6 +111,11 @@
     "verify_scene_contract": null,
     "write_file": null
   },
+  "construct3": {
+    "find_nodes": null,
+    "get_node_property": null,
+    "set_node_property": null
+  },
   "godot": {
     "add_track": "add_timeline_track",
     "apply_template": null,
@@ -301,6 +306,11 @@
     "verify_node_exists": null,
     "verify_scene_contract": null,
     "write_file": null
+  },
+  "roblox": {
+    "find_nodes": null,
+    "get_node_property": null,
+    "set_node_property": null
   },
   "unity": {
     "apply_template": null,

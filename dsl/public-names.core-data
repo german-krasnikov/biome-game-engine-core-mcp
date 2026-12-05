@@ -26,7 +26,7 @@ OP {id: enter_play_mode cocos: true libgdx: play_enter godot: play_scene unreal:
 OP {id: execute_batch cocos: true libgdx: true godot: godot_batch unreal: batch unity: batch}
 OP {id: execute_batch_atomic godot: batch_execute_atomic}
 OP {id: exit_play_mode cocos: true libgdx: play_exit godot: stop_scene unreal: stop_pie}
-OP {id: find_nodes cocos: true libgdx: true godot: true unreal: find_actors unity: find_objects}
+OP {id: find_nodes cocos: true libgdx: true godot: true unreal: find_actors unity: find_objects roblox: true construct3: true}
 OP {id: fingerprint godot: true unreal: true unity: true}
 OP {id: get_animation cocos: true libgdx: true godot: true unreal: get_anim}
 OP {id: get_asset_info cocos: true libgdx: true godot: true unreal: true}
@@ -51,7 +51,7 @@ OP {id: get_node_children cocos: true libgdx: true godot: true}
 OP {id: get_node_descendants cocos: true libgdx: true}
 OP {id: get_node_path cocos: true libgdx: true}
 OP {id: get_node_properties cocos: true libgdx: true godot: true unreal: get_actor_properties}
-OP {id: get_node_property cocos: true libgdx: true}
+OP {id: get_node_property cocos: true libgdx: true roblox: true construct3: true}
 OP {id: get_particle_system cocos: true libgdx: true godot: get_vfx unreal: get_niagara}
 OP {id: get_play_state cocos: true libgdx: true godot: true unreal: true}
 OP {id: get_project_path godot: true unreal: true}
@@ -111,7 +111,7 @@ OP {id: set_material_property cocos: true libgdx: true godot: true unreal: set_m
 OP {id: set_mcp_port cocos: true libgdx: true}
 OP {id: set_mcp_security_level cocos: true libgdx: true}
 OP {id: set_mcp_tool_enabled cocos: true libgdx: true}
-OP {id: set_node_property cocos: true libgdx: true godot: set_property unreal: set_actor_property}
+OP {id: set_node_property cocos: true libgdx: true godot: set_property unreal: set_actor_property roblox: true construct3: true}
 OP {id: set_particle_property cocos: true libgdx: true godot: set_vfx unreal: set_niagara_param}
 OP {id: set_project_setting cocos: true libgdx: true godot: true unreal: true}
 OP {id: set_transform cocos: true libgdx: true godot: move_node_transform}

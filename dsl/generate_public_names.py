@@ -9,7 +9,7 @@ from pathlib import Path
 from product_codegen import emit
 
 DSL = Path(__file__).resolve().parent
-ENGINES = ("cocos", "libgdx", "godot", "unreal", "unity")
+ENGINES = ("cocos", "construct3", "godot", "libgdx", "roblox", "unity", "unreal")
 NAME = re.compile(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)*")
 
 
