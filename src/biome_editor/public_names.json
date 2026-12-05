@@ -113,7 +113,9 @@
   },
   "construct3": {
     "find_nodes": null,
+    "get_node_components": null,
     "get_node_property": null,
+    "get_scene_tree": null,
     "set_node_property": null
   },
   "godot": {
@@ -310,6 +312,8 @@
   "roblox": {
     "find_nodes": null,
     "get_node_property": null,
+    "get_scene_tree": null,
+    "list_components": null,
     "set_node_property": null
   },
   "unity": {
