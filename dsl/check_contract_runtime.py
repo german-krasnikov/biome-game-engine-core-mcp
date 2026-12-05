@@ -7,8 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from biome_editor.interfaces.console import CONSOLE_NO_ENTRIES, CONSOLE_NO_ENTRIES_SINCE
-from biome_editor.interfaces.verify import reference_report
-from biome_editor.reference_examples import check_reference_example
+from biome_editor.interfaces.verify import _COMPILATION_STATES, reference_report, verification_report
+from biome_editor.reference_examples import check_reference_example, check_verification_example
 
 CONSOLE_SENTINELS = {
     "CONSOLE_NO_ENTRIES": CONSOLE_NO_ENTRIES,
@@ -18,6 +18,7 @@ CONSOLE_SENTINELS = {
 
 def check_contract(constants: dict[str, str]) -> None:
     schema = json.loads(constants.pop("VERIFY_REFERENCES_SCHEMA"))
+    check_verification_contract(constants)
     if constants != CONSOLE_SENTINELS:
         raise ValueError(f"console sentinel declarations {constants!r} differ from runtime {CONSOLE_SENTINELS!r}")
 
@@ -44,6 +45,31 @@ def check_contract(constants: dict[str, str]) -> None:
         for invalid in (-1, True, 0.5):
             check_rejected({**report, field: invalid})
     check_rejected({"missing_refs": 2, "errors": 1})
+
+
+def check_verification_contract(constants: dict[str, str]) -> None:
+    if set(constants.pop("VERIFY_COMPILATION_STATES").split()) != _COMPILATION_STATES:
+        raise ValueError("VERIFY_COMPILATION_STATES differs from the runtime")
+    prefix = "VERIFY_AFTER_CHANGE_"
+    names = [name for name in constants if name.startswith(prefix)]
+    if not names:
+        raise ValueError("Missing verify_after_change examples")
+    for name in names:
+        example = json.loads(constants.pop(name))
+        report = example["report"]
+        wire = json.dumps(report)
+        if example.get("reject"):
+            try:
+                verification_report(wire)
+            except ValueError:
+                continue
+            raise ValueError(f"{name}: accepted a report without both observations")
+        if verification_report(wire) != report:
+            raise ValueError(f"{name}: verification_report must retain the native report")
+        check_verification_example(
+            example["reference_case"], wire, compile_state=example["compile_state"],
+            require_missing_refs=example.get("require_missing_refs", False),
+        )
 
 
 def check_rejected(report: dict) -> None:

@@ -16,6 +16,16 @@ CONST CONSOLE_NO_ENTRIES_SINCE "(no entries since mark)"
 # The total includes missing references and any other validation errors.
 CONST VERIFY_REFERENCES_SCHEMA "{\"type\":\"object\",\"required\":[\"missing_refs\",\"errors\"],\"properties\":{\"missing_refs\":{\"type\":\"integer\",\"minimum\":0},\"errors\":{\"type\":\"integer\",\"minimum\":0}}}"
 
+# Post-change verification requires independent compilation and reference observations.
+# Native shapes and incomplete or failed observations are retained. Compile-only is not verification.
+CONST VERIFY_COMPILATION_STATES "idle compiling succeeded failed unavailable"
+CONST VERIFY_AFTER_CHANGE_COCOS_INCOMPLETE "{\"reference_case\":\"live_target\",\"compile_state\":\"unavailable\",\"report\":{\"scene_uuid\":\"scene\",\"passed\":false,\"compile\":{\"compiling\":false,\"observed\":false,\"tracking\":false,\"errors\":0},\"references\":{\"checked\":1,\"errors\":0,\"issues\":[],\"complete\":false,\"limits\":[\"dirty_scene_inspector_only\"],\"missing_script_node_uuids\":[]}}}"
+CONST VERIFY_AFTER_CHANGE_LIBGDX_DELETED "{\"reference_case\":\"deleted_target\",\"compile_state\":\"succeeded\",\"report\":{\"ok\":false,\"runtime\":\"running\",\"compilation\":{\"state\":\"succeeded\"},\"references\":{\"checked\":1,\"errors\":1,\"scope\":\"registered_host_references\",\"references\":[{\"actor_id\":\"1\",\"path\":\"deleted.png\",\"status\":\"MISSING\"}]}}}"
+CONST VERIFY_AFTER_CHANGE_UNREAL_DELETED "{\"reference_case\":\"deleted_target\",\"compile_state\":\"compiling\",\"require_missing_refs\":true,\"report\":{\"compile\":\"in_progress\",\"missing_refs\":1,\"errors\":1,\"details\":[{\"actor\":\"Fixture\",\"property\":\"Target\",\"path\":\"/Game/Deleted.Target\"}]}}"
+CONST VERIFY_AFTER_CHANGE_CANONICAL_COMPILE_FAILURE "{\"reference_case\":\"live_target\",\"compile_state\":\"failed\",\"require_missing_refs\":true,\"report\":{\"compilation\":{\"state\":\"failed\",\"errors\":1},\"references\":{\"errors\":0,\"missing_refs\":0,\"scope\":\"fixture_scene\",\"complete\":true}}}"
+CONST VERIFY_AFTER_CHANGE_COMPILE_ONLY_REJECTED "{\"reject\":true,\"report\":{\"compilation\":{\"state\":\"idle\"}}}"
+CONST VERIFY_AFTER_CHANGE_REFERENCE_ONLY_REJECTED "{\"reject\":true,\"report\":{\"missing_refs\":0,\"errors\":0}}"
+
 # ── Screenshot ───────────────────────────────────────────────────────────────
 
 # IViewportCapture.screenshot MUST NOT block the game thread (render thread deadlock).

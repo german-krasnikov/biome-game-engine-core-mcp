@@ -70,6 +70,29 @@ preserves editor text and raises an MCP error on a failed wire response. Use
 
 `dsl/biome.project` pins the local compiler for this construct library. Engine projects render the shared TOOL and CONST templates into their own sources. Use the CLI from a compiler checkout at the pinned revision to check the construct lock, execute the examples, and compare the declarations in `dsl/contracts.biome` against the Python interfaces. The project check writes no generated files.
 
+### Post-change verification
+
+`verify_after_change` must observe compilation and check references in the
+editor. A compile-only result does not satisfy the contract. For new adapters,
+return `compilation` with a `state` of `idle`, `compiling`, `succeeded`,
+`failed`, or `unavailable`. Include its error count when observed. Return
+`references` with an `errors` count, an explicit `scope`, and `complete`
+indicating whether the check covered that scope. Include `missing_refs` when
+you have a distinct count. The total includes missing references.
+
+`verification_report` validates the observations without changing the wire
+shape. Older Cocos, libGDX, and Unreal reports retain their original nesting,
+status fields, and engine-specific details. `verification_compile_state`
+exposes just the shared compile state. Neither an idle compiler nor an
+incomplete scan proves a pass. Report unavailable compilation explicitly and
+never substitute a zero count for a reference check that did not run.
+
+Use `check_verification_example` to check an isolated live and deleted
+reference against an independently expected compile state. Set
+`require_missing_refs=True` when the adapter promises a missing-reference
+count. Partially observed reports are valid observations, not proof of full
+coverage.
+
 ```sh
 CLI=../biome-dsl/implementations/typescript/packages/biome/src/bin.mjs
 node "$CLI" lock update --project dsl
