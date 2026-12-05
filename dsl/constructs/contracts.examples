@@ -1,0 +1,11 @@
+EXAMPLE quoted interface constant with spaces
+  SOURCE CONST CONSOLE_NO_ENTRIES "(no console entries)"
+
+EXAMPLE constant names are unique in a contract
+  SOURCE CONST CONSOLE_NO_ENTRIES "(no console entries)"
+  SOURCE CONST CONSOLE_NO_ENTRIES "other"
+  EXPECT diagnostic DECLARE_DUPLICATE at 2:7
+
+EXAMPLE contract values are quoted strings
+  SOURCE CONST CONSOLE_NO_ENTRIES false
+  EXPECT diagnostic DECLARE_SYNTAX at 1:26

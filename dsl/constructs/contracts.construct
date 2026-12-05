@@ -1,0 +1,8 @@
+# Interface constants are source declarations, read by the contract parity check.
+SURFACE contracts CODES CONTRACTS CONSTRUCTS CONTRACT_CONST COMMENT line
+
+CONSTRUCT CONTRACT_CONST VERSION 1 IR 1 SCOPE project
+  PATTERN CONST <name:match([A-Z][A-Z0-9_]*) UNIQUE> <value:string>
+  EXAMPLES contracts.examples
+  DECLARE
+END

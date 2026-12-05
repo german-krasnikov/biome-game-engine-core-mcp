@@ -52,14 +52,13 @@ pip install -e .
 
 ## Shared DSL constructs
 
-`dsl/biome.project` pins the local compiler for this construct library. Engine projects render the shared TOOL and CONST templates into their own sources. From this checkout, use the built CLI at the pinned revision to regenerate and check the construct lock:
+`dsl/biome.project` pins the local compiler for this construct library. Engine projects render the shared TOOL and CONST templates into their own sources. Use the CLI from a compiler checkout at the pinned revision to check the construct lock, execute the examples, and compare the declarations in `dsl/contracts.biome` against the Python interfaces. The project check writes no generated files.
 
 ```sh
 CLI=../biome-dsl/implementations/typescript/packages/biome/src/bin.mjs
 node "$CLI" lock update --project dsl
 node "$CLI" lock check --project dsl
-node "$CLI" verify --construct-examples dsl/constructs/tool.examples
-node "$CLI" verify --construct-examples dsl/constructs/const.examples
+node "$CLI" generate --check --project dsl
 ```
 
 ## Tests

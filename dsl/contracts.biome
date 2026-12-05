@@ -27,5 +27,3 @@ CONST VERIFY_REFERENCES_SCHEMA "{\"type\":\"object\",\"required\":[\"missing_ref
 # Port files MUST be sorted by mtime (newest first), not by port number.
 # Dead-PID port files MUST be cleaned on discovery.
 # CLI without --port MUST resolve to the newest port file for the current project.
-
-END

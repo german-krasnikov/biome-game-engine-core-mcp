@@ -1,2 +1,3 @@
 TOOLCHAIN 3f74e7c491fd988029e712ba03f0ee6e3186adbe
 CONSTRUCTS constructs
+GENERATE check-contracts script --exec node {dir}/check-contracts.mjs

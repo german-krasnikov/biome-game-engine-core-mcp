@@ -107,20 +107,10 @@ def test_importable_from_top_level():
     assert ITestingSystem is not None
 
 
-def test_reference_report_matches_dsl_contract():
-    import json
-    from pathlib import Path
-
+def test_reference_report_matches_conformance_examples():
     from biome_editor.interfaces.verify import reference_report
     from biome_editor.reference_examples import check_reference_example
 
-    source = (Path(__file__).parents[1] / "dsl" / "contracts.biome").read_text()
-    prefix = "CONST VERIFY_REFERENCES_SCHEMA "
-    encoded = next(line.removeprefix(prefix) for line in source.splitlines() if line.startswith(prefix))
-    schema = json.loads(json.loads(encoded))
-    assert set(schema["required"]) == {"missing_refs", "errors"}
-    for field in schema["required"]:
-        assert schema["properties"][field] == {"type": "integer", "minimum": 0}
     check_reference_example("live_target", {"missing_refs": 0, "errors": 0})
     check_reference_example("deleted_target", '{"missing_refs":1,"errors":1}')
     assert reference_report({"missing_refs": 1, "errors": 3, "detail": "kept"})["detail"] == "kept"
