@@ -12,6 +12,7 @@ _PARAMETERS = {
     "str": ("string", "StrictStr"),
     "int": ("int", "StrictInt"),
     "float": ("float", "StrictFloat"),
+    "bool": ("bool", "StrictBool"),
     "Any": ("any", "JsonValue"),
 }
 
@@ -41,8 +42,15 @@ def render_forward_tools(source: Path) -> str:
             args[key] = {"type": kind, "required": arg["required"]}
             default = ""
             if not arg["required"]:
-                args[key]["default"] = arg["default"]
-                default = f" = {arg['default']!r}"
+                raw = arg["default"]
+                if kind == "bool":
+                    if raw not in ("true", "false"):
+                        raise ValueError(f"Bool default must be 'true' or 'false' at {name}.{key}: {raw!r}")
+                    coerced: object = raw == "true"
+                else:
+                    coerced = raw
+                args[key]["default"] = coerced
+                default = f" = {coerced!r}"
             field = f"Field(description={arg['description']!r}" + (", allow_inf_nan=False)" if kind == "float" else ")")
             signature.append(f"        {key}: Annotated[{annotation}, {field}]{default},")
             values.append(f"{key}={key}")

@@ -317,6 +317,7 @@
   "roblox": {
     "find_nodes": null,
     "get_node_property": null,
+    "get_place_snapshot": null,
     "get_scene_tree": null,
     "list_components": null,
     "set_node_property": null
