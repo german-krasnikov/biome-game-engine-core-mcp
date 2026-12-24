@@ -10,6 +10,33 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+# What `biome` is made of, under implementations/typescript of its checkout: a commit that changes none of these keeps
+# a TOOLCHAIN pin valid. Outside packages/ only the files that `biome` reads or that build it belong here.
+TOOL_PATHS = ("packages", "scripts/architecture.layers", "scripts/build-biome.mjs",
+              "experiments/eval/diagnostics.biome", "package.json", "package-lock.json", "tsconfig.base.json",
+              "constructs.lock")
+
+
+def require_toolchain(checkout: Path, pin: str) -> None:
+    """Raise unless the tool in the checkout (commits, index, working tree, untracked files) equals commit `pin`."""
+    head = "no commit"
+
+    def git(*args: str) -> list[str]:
+        done = subprocess.run(["git", "-C", str(checkout), *args], capture_output=True, text=True)
+        if done.returncode:
+            raise RuntimeError(f"Toolchain mismatch: cannot compare {checkout} at {head} with pin {pin}: "
+                               f"{done.stderr.strip()}")
+        return done.stdout.splitlines()
+
+    head = git("rev-parse", "HEAD")[0]
+    if git("rev-parse", "--verify", f"{pin}^{{commit}}") != [pin]:
+        raise RuntimeError(f"Toolchain mismatch: {checkout} at {head}: pin {pin} is not a commit id")
+    paths = [f":(top)implementations/typescript/{path}" for path in TOOL_PATHS]
+    differ = git("diff", "--name-only", "--no-renames", pin, "--", *paths)
+    differ += [line[3:] for line in git("status", "--porcelain", "--untracked-files=all", "--", *paths)]
+    if differ:
+        raise RuntimeError(f"Toolchain mismatch: {checkout} at {head} differs from pin {pin} in {differ[0]}")
+
 
 def run_project(dsl: Path, *, check: bool, source: Path, default_source: Path,
                 router: Path, default_router: Path, native_args: list[str]) -> int:
@@ -19,9 +46,10 @@ def run_project(dsl: Path, *, check: bool, source: Path, default_source: Path,
     flags = ["--check"] if check else []
     manifest = (dsl / "biome.project").read_text()
     pin = next(line.split()[1] for line in manifest.splitlines() if line.startswith("TOOLCHAIN "))
-    actual = subprocess.check_output(["git", "-C", str(toolchain), "rev-parse", "HEAD"], text=True).strip()
-    if actual != pin:
-        print(f"Toolchain mismatch: {toolchain} is {actual}, {dsl} requires {pin}", file=sys.stderr)
+    try:
+        require_toolchain(toolchain, pin)
+    except RuntimeError as exc:
+        print(exc, file=sys.stderr)
         return 1
     if not native_args:
         return subprocess.call([*command, str(dsl), *flags], cwd=dsl.parent)
