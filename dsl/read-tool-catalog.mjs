@@ -1,10 +1,8 @@
 // Project-specific projection of the validated TOOL surface, shared by both native generators.
-import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const [cli, source] = process.argv.slice(2);
-const host = resolve(dirname(cli), 'support/render-surface.mjs');
-const { readSurfaceSource } = await import(pathToFileURL(host));
+const { readSurfaceSource } = await import(pathToFileURL(cli).href + '?lib');
 const uses = readSurfaceSource(source, { dir: import.meta.dirname, constructDirs: ['constructs'] });
 const fields = bindings => Object.fromEntries([...bindings].map(([key, value]) => [key, value.raw]));
 const tools = uses.map(use => {
