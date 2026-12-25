@@ -16,7 +16,7 @@
 
 [Read the Claude Code commands and outputs](claude-code.md). Each terminal task also includes copyable commands and output below.
 
-See how an adapter publishes operations backed by the shared editor contracts. To try the report validation itself, see [the in-process verification example](https://github.com/german-krasnikov/biome-game-engine-core-mcp#try-a-verification-report).
+See how an adapter publishes operations backed by the shared editor contracts. To try the report validation itself, see [the in-process verification example](index.md#try-a-verification-report).
 
 The first three tasks use the **Cocos MCP CLI**, a consumer of the library, because this repository does not ship a standalone CLI. They were recorded on Cocos MCP revision `d8296de` with its locked dependencies. The commands read local discovery data and do not open Creator, query a scene, or execute a tool.
 

@@ -30,4 +30,4 @@ Run `uv run --locked python example.py`. It prints `idle 1`: compilation was idl
 
 - [Build an adapter](adapters.md) for a native editor or runtime.
 - [Verify a change](verification.md) using both compilation and reference observations.
-- To use an existing adapter, start with the [repository list](https://github.com/german-krasnikov/biome-game-engine-core-mcp#install-from-source).
+- To use an existing adapter, start with the [repository list](https://github.com/german-krasnikov/biome-game-engine-core-mcp#more-from-biome).
