@@ -6,7 +6,7 @@ A Python library for building game engine MCP servers. The adapter is the progra
 
 Python 3.11+ · no engine needed to try it · installs from GitHub, not on PyPI · MIT license
 
-To edit a game today, use the tool for [Unity](https://github.com/german-krasnikov/unity-biome-mcp), [Cocos Creator](https://github.com/german-krasnikov/biome-cocos-mcp) or [libGDX](https://github.com/german-krasnikov/biome-libgdx-mcp) instead. The tools for [Godot](https://github.com/german-krasnikov/biome-godot-mcp) and [Unreal](https://github.com/german-krasnikov/biome-unreal-mcp) (experimental) work from a terminal.
+To edit a game today, use the tool for [Unity](https://github.com/german-krasnikov/unity-biome-mcp), [Cocos Creator](https://github.com/german-krasnikov/biome-cocos-mcp), [libGDX](https://github.com/german-krasnikov/biome-libgdx-mcp) or [Godot](https://github.com/german-krasnikov/biome-godot-mcp) instead. The one for [Unreal](https://github.com/german-krasnikov/biome-unreal-mcp) is experimental.
 
 [![A test scene where a lamp was deleted. The first adapter report says errors: 0 and the test fails: expected errors=1, got 0. The fixed adapter says errors: 1, which is right, and the test passes. The lamp stays missing.](docs/assets/film.svg)](docs/verification.md#catch-a-false-zero)
 
@@ -142,7 +142,7 @@ CI runs the tests on Python 3.11 and 3.12, on Ubuntu and macOS. Changes to the s
 | Repository | What it does |
 |---|---|
 | [unity-biome-mcp](https://github.com/german-krasnikov/unity-biome-mcp) | Edit and playtest an open Unity project from an AI client, a terminal or a chat in the editor |
-| [biome-godot-mcp](https://github.com/german-krasnikov/biome-godot-mcp) | Inspect and edit an open Godot .NET scene from a terminal |
+| [biome-godot-mcp](https://github.com/german-krasnikov/biome-godot-mcp) | Read and edit an open Godot .NET scene from an AI client or a terminal |
 | [biome-unreal-mcp](https://github.com/german-krasnikov/biome-unreal-mcp) | Experimental Unreal Engine 5 editor bridge |
 | [biome-cocos-mcp](https://github.com/german-krasnikov/biome-cocos-mcp) | Edit Cocos Creator scenes and assets from an MCP client or a terminal |
 | [biome-libgdx-mcp](https://github.com/german-krasnikov/biome-libgdx-mcp) | Inspect and edit a running libGDX desktop game |
