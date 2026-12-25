@@ -43,7 +43,7 @@ The strict docs build rejects a relative link from `docs/` to a file outside it;
 
 ### DSL checks: private compiler, maintainers only
 
-CI does not run these. You need access to the separate `biome-dsl` repository, built at the `TOOLCHAIN` revision in [dsl/biome.project](../dsl/biome.project), next to this checkout.
+CI does not run these. You need access to the separate `biome-dsl` repository, built at the `TOOLCHAIN` revision in [dsl/biome.project](../dsl/biome.project), next to this checkout. A newer commit passes as long as the files of the tool itself equal that revision (`require_toolchain` in `dsl/product_codegen.py`).
 
 ```sh
 CLI=../biome-dsl/implementations/typescript/packages/biome/src/bin.mjs

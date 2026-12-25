@@ -83,7 +83,7 @@ Keep this order. Guides and discovery are computed per request and show only reg
 | `public-names.core-data` | One `OP` record per capability: `true` or the retired name for each engine |
 | `check-contracts.mjs`, `check_contract_runtime.py` | Compare `contracts.biome` with the runtime |
 | `generate_public_names.py` | Writes or checks `public_names.json` |
-| `product_codegen.py`, `read-tool-catalog.mjs` | Toolchain pin check, emit, locks and catalog reading for adapter generators |
+| `product_codegen.py`, `read-tool-catalog.mjs` | Toolchain pin check (compares the files of the tool, not `HEAD`), emit, locks and catalog reading for adapter generators |
 | `forward_codegen.py` | Python registrations for forwarded tools; [test_forward_codegen.py](../tests/test_forward_codegen.py) |
 
 The comments in `contracts.biome` about screenshots and port files are enforced by nothing here. `IViewportCapture` returns PNG bytes, and `port_resolver.py` does not read port files.
@@ -105,7 +105,7 @@ The comments in `contracts.biome` about screenshots and port files are enforced 
 | Wire reply with boolean `ok: false` plus `data`, `err` or nothing but `id`/`op_id` | `ToolError` |
 | Unknown tool argument | `ToolError` |
 | Duplicate, retired or missing public name; unknown engine | `ValueError` |
-| Duplicate catalog argument, non-boolean `required` | `ValueError` |
+| Duplicate catalog argument, non-boolean `required`, bool default other than `true` or `false` | `ValueError` |
 | A plugin raises or two plugins clash | `PluginHost` drops that plugin's commands and records it; `register_domains` then raises `RuntimeError`, as it does for a missing catalog tool |
 | Extra plugin tool named like a compact gateway tool | `ValueError` |
 | `host.tool()` outside `register_all` | `RuntimeError` |
