@@ -39,7 +39,10 @@ OP {id: get_console_logs_since cocos: true libgdx: get_logs_since godot: get_con
 OP {id: get_editor_mode godot: true unreal: true}
 OP {id: get_editor_status cocos: true libgdx: true}
 OP {id: get_effort godot: true unreal: true}
+OP {id: get_event_sheet construct3: true}
+OP {id: get_family construct3: true}
 OP {id: get_keyframes cocos: true libgdx: true godot: get_timeline_keys unreal: get_keys}
+OP {id: get_layout construct3: true}
 OP {id: get_local_transform cocos: true libgdx: true}
 OP {id: get_material cocos: true libgdx: true godot: true unreal: true}
 OP {id: get_mcp_catalog_categories cocos: true libgdx: true}
@@ -48,17 +51,21 @@ OP {id: get_mcp_security_level cocos: true libgdx: true}
 OP {id: get_mcp_tool_names cocos: true libgdx: true}
 OP {id: get_node_ancestors cocos: true libgdx: true}
 OP {id: get_node_children cocos: true libgdx: true godot: true}
+OP {id: get_node_components construct3: true}
 OP {id: get_node_descendants cocos: true libgdx: true}
 OP {id: get_node_path cocos: true libgdx: true}
 OP {id: get_node_properties cocos: true libgdx: true godot: true unreal: get_actor_properties}
 OP {id: get_node_property cocos: true libgdx: true roblox: true construct3: true}
+OP {id: get_object_type construct3: true}
 OP {id: get_particle_system cocos: true libgdx: true godot: get_vfx unreal: get_niagara}
+OP {id: get_place_snapshot roblox: true}
 OP {id: get_play_state cocos: true libgdx: true godot: true unreal: true}
+OP {id: get_project construct3: true}
 OP {id: get_project_path godot: true unreal: true}
 OP {id: get_project_setting cocos: true libgdx: true godot: true unreal: true}
 OP {id: get_scene_fingerprint cocos: true libgdx: true}
 OP {id: get_scene_statistics cocos: true libgdx: true}
-OP {id: get_scene_tree cocos: true libgdx: true godot: true unreal: true unity: get_hierarchy}
+OP {id: get_scene_tree cocos: true libgdx: true godot: true unreal: true unity: get_hierarchy construct3: true roblox: true}
 OP {id: get_selection cocos: true libgdx: true godot: true unreal: true unity: true}
 OP {id: get_spatial_context cocos: true libgdx: true godot: true unreal: true unity: true}
 OP {id: get_test_run cocos: true libgdx: true godot: true unreal: true unity: true}
@@ -71,7 +78,7 @@ OP {id: is_mcp_tool_enabled cocos: true libgdx: true}
 OP {id: is_playing cocos: true libgdx: true unreal: true}
 OP {id: list_animations cocos: true libgdx: true godot: true unreal: list_anims}
 OP {id: list_assets cocos: true libgdx: true godot: true unreal: true}
-OP {id: list_components cocos: true unreal: true unity: get_components_list}
+OP {id: list_components cocos: true unreal: true unity: get_components_list roblox: true}
 OP {id: list_dir cocos: true libgdx: true godot: true unreal: true}
 OP {id: list_material_properties cocos: true libgdx: true godot: true unreal: list_material_params}
 OP {id: list_scene_test_runs cocos: true libgdx: true}
